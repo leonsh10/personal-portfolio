@@ -54,5 +54,11 @@ if(document.forms.length)document.forms[0].onsubmit=e=>{e.preventDefault();let f
 }
 document.querySelector('#paper').innerHTML='<h1>Leon Shala</h1><p>Software Engineer & Technical Lead · Pristina, Kosovo · '+email+' · leonshala.dev</p>'+jobs.map(([d,t,r,p,s])=>'<h3>'+t+' · '+d+'</h3><b>'+r+'</b><p>'+p+'</p><p>'+s.split('|').join(' · ')+'</p>').join('')
 let theme=document.querySelector('#theme');theme.onclick=()=>{theme.textContent=document.body.classList.toggle('light')?'☾':'☼'}
+document.querySelector('nav').addEventListener('keydown',event=>{
+ const current=tabs.indexOf(event.target)
+ if(current<0)return
+ const target={ArrowLeft:(current+tabs.length-1)%tabs.length,ArrowRight:(current+1)%tabs.length,Home:0,End:tabs.length-1}[event.key]
+ if(typeof target==='number'){event.preventDefault();tabs[target].focus();tabs[target].click()}
+})
 onhashchange=show;show()
 </script></html>
