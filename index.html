@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Leon Shala – Technical Lead &amp; Senior Software Engineer</title>
-<meta name=description content="I’m Leon Shala, a software engineer and tech lead based in Pristina, Kosovo. I build software for clinical teams at Aios Medical and write about engineering.">
+<meta name=description content="I’m Leon Shala, a full-stack engineer and tech lead in Pristina, Kosovo. I build web and mobile apps, develop AI assistants and write about engineering.">
 <meta name="theme-color" content="#11121d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314151f'/%3E%3Cpath d='M18 14v34h28' stroke='%23ff69a8' stroke-width='8' fill='none'/%3E%3Ccircle cx='44' cy='20' r='6' fill='%23be9aff'/%3E%3C/svg%3E">
 <style>
@@ -353,28 +353,28 @@ const jobs=[
     "2026 – Present",
     "Aios Medical (Fella Health)",
     "Software Engineer · Applied AI",
-    "I work on the dashboard our clinical team uses and the APIs behind it, mostly in React, Next.js, NestJS and GraphQL. Part of my job is figuring out what an AI assistant should remember between conversations, how to check its replies and when to bring in a clinician. I use Langfuse to see which tools the assistant called and how OpenAI, Anthropic and Gemini models responded.",
+    "I build and test the AI assistant that helps patients with orders, refunds and subscriptions. I use 748 de-identified conversations to check what the assistant says, which actions it takes and when it brings in the care team. I also work on the ClinicOS dashboard and the APIs behind it.",
     "React|Next.js|NestJS|GraphQL|Langfuse"
   ],
   [
     "2024 – 2026",
-    "Dardania Chamber",
+    "Dardania Chamber of E-Health",
     "Technical Lead",
-    "I led the team building Deutsches Pflegehilfswerk, where families can find a caregiver. We built the website, web and mobile apps, and a multilingual dashboard for staff. I designed the architecture, wrote frontend and backend code and reviewed changes. I also managed releases on Azure.",
+    "I was the first engineer on Deutsches Pflegehilfswerk, a platform that helps families find caregivers. I designed the frontend and backend, set up deployments on Azure and led the team that built the website, client app and multilingual dashboard for staff.",
     "Architecture|Mentoring|Azure|CI/CD"
   ],
   [
     "2023 – 2024",
     "Stree LLC",
     "Software Engineer",
-    "I worked on PlaySharper, a site for fantasy football players. I made the lineup screens easier to use on a phone and with a keyboard, connected the frontend to FastAPI and added prerendering so search engines could read the pages.",
-    "Frontend|FastAPI|SEO"
+    "At PlaySharper, I built features for fantasy football players in Vue.js and connected them to FastAPI. I fixed layout and keyboard navigation issues across mobile and desktop and added prerendering to help search engines read the site.",
+    "Vue.js|FastAPI|Accessibility|SEO"
   ],
   [
     "2021 – 2024",
     "Gjirafa Inc.",
     "JavaScript Engineer",
-    "I helped build Codex CMS and worked on page speed, mobile layouts and search visibility for GjirafaMall and Gjirafa50, including during Black Friday campaigns. I also led the team that built the GjirafaMall mobile app.",
+    "I led the team that built GjirafaMall, Gjirafa’s first mobile app. I also redesigned the GjirafaMall and Gjirafa50 storefronts, worked on page speed and SEO for Black Friday campaigns, and built tools for editors in Codex CMS.",
     "JavaScript|E-commerce|Mobile"
   ],
   [
@@ -417,7 +417,7 @@ const work=[
   },
   {
     "title": "Deutsches Pflegehilfswerk",
-    "body": "<p>When you’re looking for someone to care for a family member, you might need a German speaker who can start on a particular date. We built a way for families to narrow down the list, compare qualifications and save profiles to revisit.</p><a href=\"caregiving.jpg\" target=\"_blank\" rel=\"noopener\"><img loading=\"lazy\" src=\"caregiving.jpg\" alt=\"Open the full caregiver search screen with availability and language filters\"></a><p>I led the engineering team at Dardania Chamber. We built the public site, a web app for families, a mobile app and a multilingual dashboard for the staff who help coordinate care.</p><p>I designed how those pieces fit together, wrote frontend and backend code, reviewed changes and managed releases on Azure.</p><p><a href=\"https://app.deutschespflegehilfswerk.de\">Visit Deutsches Pflegehilfswerk ↗</a></p>",
+    "body": "<p>When you’re looking for someone to care for a family member, you might need a German speaker who can start on a particular date. We built a way for families to narrow down the list, compare qualifications and save profiles to revisit.</p><a href=\"caregiving.jpg\" target=\"_blank\" rel=\"noopener\"><img loading=\"lazy\" src=\"caregiving.jpg\" alt=\"Open the full caregiver search screen with availability and language filters\"></a><p>I led the engineering team at Dardania Chamber of E-Health. We built the public site, a web app for families, a mobile app and a multilingual dashboard for the staff who help coordinate care.</p><p>I designed how those pieces fit together, wrote frontend and backend code, reviewed changes and managed releases on Azure.</p><p><a href=\"https://app.deutschespflegehilfswerk.de\">Visit Deutsches Pflegehilfswerk ↗</a></p>",
     "slug": "dp-platform",
     "meta": "Web & mobile · Caregiving",
     "filters": [
@@ -612,14 +612,14 @@ function restorePlace(tab,slug,hash){
  if(first&&first.matches('.hero,.reading'))first.classList.add('arrive')
  requestAnimationFrame(track)
 }
-const about="<div class=\"hero\"><div class=\"hello\">Hi, I’m Leon.</div><h2><span>I build software </span><span>for <mark>clinical teams</mark> </span><span>at Aios Medical.</span></h2><p>Lately, I’ve been figuring out when an AI assistant should bring a clinician into a conversation. Before that, I led teams building a shopping app and a service that helps families find caregivers.</p><div class=\"actions\"><a class=\"cta\" href=\"#works\">View projects <svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14m-6-6 6 6-6 6\"/></svg></a><a href=\"#home/services\" class=\"secondary\">What I do <svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 19 19 5M6 5h13v13\"/></svg></a></div><div class=\"stats\"><div><b>15<i>+</i></b>Projects <br>shipped</div><div><b>5<i>+</i></b>Years of <br>experience</div><div><b>3<i>+</i></b>Teams <br>led</div></div></div>"
+const about="<div class=\"hero\"><div class=\"hello\">Hi, I’m Leon.</div><h2><span>I build software </span><span>and <mark>lead the teams</mark> </span><span>behind it.</span></h2><p>I’m a full-stack engineer working across web, mobile and AI. I led development of Gjirafa’s first mobile app and was the first engineer on a platform that helps families find caregivers.</p><div class=\"actions\"><a class=\"cta\" href=\"#works\">View projects <svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14m-6-6 6 6-6 6\"/></svg></a><a href=\"#home/services\" class=\"secondary\">What I do <svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 19 19 5M6 5h13v13\"/></svg></a></div><div class=\"stats\"><div><b>15<i>+</i></b>Projects <br>shipped</div><div><b>5<i>+</i></b>Years of <br>experience</div><div><b>3<i>+</i></b>Teams <br>led</div></div></div>"
 const services='<a class="back" href="#home">← About</a><h2>What I do</h2><div class="split" style="margin:24px 0">'+items([
-['Full-stack development','I build web apps in React, Next.js and TypeScript. I work on everything from the buttons you tap to the API calls they make.'],
+['Full-stack development','I build web apps with React, Next.js and Vue.js, and mobile apps with React Native and Expo. I also write the APIs they use.'],
 ['AI assistants','I connect AI assistants to tools, test what they remember and check their replies. I also build ways for a person to take over.'],
 ['APIs and background jobs','I use NestJS, GraphQL and PostgreSQL for APIs, and Redis and BullMQ for jobs that can run in the background. I test what happens when a job fails.'],
 ['Technical leadership','I help teams decide what to build first, work through design choices with engineers and review code before a release.']])+'</div><a class="cta" href="#contact">Get in touch ↗</a>'
-const tech=[['Languages & web','TypeScript|JavaScript|React|Next.js'],['Backend & data','Node.js|Express|NestJS|GraphQL|PostgreSQL|Prisma|Redis|BullMQ'],['AI models and tools','OpenAI|Anthropic|Gemini|Langfuse'],['Testing','Jest|Playwright']]
-const toolsList=[['Version control','Git & GitHub'],['Containers','Docker'],['Cloud & delivery','Microsoft Azure, CI/CD'],['Coding tools','VS Code, Cursor, Conductor'],['Project management','Linear, Jira'],['Design & prototyping','Figma'],['Documentation','Notion']]
+const tech=[['Web & mobile','TypeScript|JavaScript|React|Next.js|Vue.js|React Native|Expo'],['Backend & data','Node.js|Express|NestJS|GraphQL|REST|PostgreSQL|Prisma|MongoDB|Redis|BullMQ'],['AI assistants & search','OpenAI|Anthropic|Gemini|Tool calling|RAG|HyDE|Pinecone|Reranking|Langfuse'],['Testing & delivery','Jest|Playwright|Docker|Azure DevOps|CI/CD']]
+const toolsList=[['Version control','Git & GitHub'],['Containers','Docker'],['Cloud & delivery','Microsoft Azure, Azure DevOps, CI/CD'],['Coding tools','VS Code, Cursor, Conductor'],['Project management','Linear, Jira'],['Design & prototyping','Figma'],['Documentation','Notion']]
 const strengths=[['Technical leadership','When I lead a project, I make sure the engineers, designers and product team agree on what we can ship and what we’ll leave for later.'],['Product development','I like to walk through a feature with the team from the user’s side. What are they trying to do? If something goes wrong, can they pick up where they left off?'],['Mentoring & code review','In a code review, I try to explain why I’d change something. If it’s just a matter of taste, I say so.'],['Languages','I speak Albanian and English.']]
 function resumePage(i){
 let names=['Experience','Education','Skills','Tools','Strengths']
