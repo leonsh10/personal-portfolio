@@ -439,8 +439,8 @@ const jobs=[
     "2026 – Present",
     "Aios Medical (Fella Health)",
     "Software Engineer · Applied AI",
-    "I work on the ClinicOS dashboard and its backend. I added AI translation so the care team can translate text without switching apps. Most of my time goes into building and testing the agent that helps patients with support requests.",
-    "React|Next.js|NestJS|GraphQL|Langfuse"
+    "I build the search system and tools behind our AI agent for patient support. I trace its tool calls and evaluate how it handles requests, including when to bring in the care team. I also develop the ClinicOS dashboard and the APIs behind it.",
+    "RAG|HyDE|Pinecone|Langfuse|Next.js|NestJS|GraphQL"
   ],
   [
     "2024 – 2026",
@@ -474,7 +474,7 @@ const jobs=[
     "Skills",
     "Tools I use",
     "Development and delivery",
-    "I build web and mobile apps and the services behind them. I also work on AI translation, search and support agents.",
+    "I build web and mobile apps and the services behind them. I also build search tools and AI agents that help teams handle routine requests.",
     "Jest|Playwright|GitHub|Docker|Azure|Figma|Linear|Jira|Notion"
   ]
 ]
@@ -530,7 +530,7 @@ const work=[
 const posts=[
   {
     "title": "What happens when a second site uses your CMS?",
-    "body": "<p>There’s a row called “Sugar” in the <a href=\"#works/codex\">Codex CMS screenshot</a> on this site. A few rows above it there’s a recipe for chocolate chip muffins. Why would anyone give sugar an entry of its own?</p><p>That’s a small example of a decision I find interesting about building a CMS. You can get a recipe online with a title, a photo and a big text box. Then someone wants to show every recipe that uses a particular ingredient.</p><h3>How much structure is worth it?</h3><p>Imagine searching that text box for “sugar”. You’ll find the recipe that calls for two tablespoons of sugar. You might also find the one that says “no added sugar”.</p><p>Giving each ingredient its own entry and linking it to the recipe makes that search much easier. It also gives the editor another job. Now they have to find the right ingredient, decide whether brown sugar needs a separate entry and work out what to do if it’s missing.</p><p>I’d want to know how often anyone actually needs that list of recipes. If it’s a regular part of publishing, the extra work makes sense. If it’s for one newsletter in December, I’d probably just ask the editor to pick six recipes.</p><h3>Then another team wants in</h3><p>Working on Codex at Gjirafa got me thinking about what happens when several products use the same publishing tools. Say the first site publishes in one language. The second has editors translating articles, with someone else signing off on each translation.</p><p>What does “published” mean now? The English version could be live while the Albanian version is still waiting for review. A single yes or no on the article can’t tell the whole story. That matters to the editor looking at a dashboard and to the developer fetching articles for a mobile app.</p><p>For me, this is where a quick sketch helps. I’d draw the two versions side by side and ask the editor to walk me through a correction. Who can make it? Who approves it? What should readers see in the meantime?</p><p>I’m happy to leave plenty of decisions for later. I’d like answers to those three before I put a field called <b>published</b> on anything.</p>",
+    "body": "<p>There’s a row called “Sugar” in the <a href=\"#works/codex\">Codex CMS screenshot</a> on this site. A few rows above it there’s a recipe for chocolate chip muffins. Why would anyone give sugar an entry of its own?</p><p>That’s a small example of a decision I find interesting about building a CMS. You can get a recipe online with a title, a photo and a big text box. Then someone wants to show every recipe that uses a particular ingredient.</p><h3>How much structure is worth it?</h3><p>Imagine searching that text box for “sugar”. You’ll find the recipe that calls for two tablespoons of sugar. You might also find the one that says “no added sugar”.</p><p>Giving each ingredient its own entry and linking it to the recipe makes that search much easier. It also gives the editor another job. Now they have to find the right ingredient, decide whether brown sugar needs a separate entry and work out what to do if it’s missing.</p><p>I’d want to know how often anyone actually needs that list of recipes. If it’s a regular part of publishing, the extra work makes sense. If it’s for one newsletter in December, I’d probably just ask the editor to pick six recipes.</p><h3>Then another team wants in</h3><p>Working on Codex at Gjirafa got me thinking about what happens when several products use the same publishing tools. Say the first site publishes in one language. The second publishes several editions, each with its own editor and approval process.</p><p>What does “published” mean now? The English version could be live while the Albanian version is still waiting for review. A single yes or no on the article can’t tell the whole story. That matters to the editor looking at a dashboard and to the developer fetching articles for a mobile app.</p><p>For me, this is where a quick sketch helps. I’d draw the two versions side by side and ask the editor to walk me through a correction. Who can make it? Who approves it? What should readers see in the meantime?</p><p>I’m happy to leave plenty of decisions for later. I’d like answers to those three before I put a field called <b>published</b> on anything.</p>",
     "slug": "cms-sass",
     "meta": "15 Dec 2025 · Engineering & architecture",
     "filters": [
@@ -729,8 +729,8 @@ const services=`<div class="services">
  <a class="ai-feature" href="#home/applied-ai">
   ${loopArt()}
   <h3>AI for <mark>everyday work</mark></h3>
-  <p>I build AI into the tools people already use. I’ve added translation to a clinical dashboard and built an agent that handles routine support requests.</p>
-  ${skillLine('Translation|Knowledge search|AI agents')}
+  <p>I build AI into the tools people already use so they can find answers faster and spend less time repeating the same steps.</p>
+  ${skillLine('Workflow automation|Search|AI agents')}
   <span class="ai-link">How I build agents <span aria-hidden="true">→</span></span>
  </a>
  <div class="specialties">${specialties.map(([key,t,p,skills])=>'<div>'+icon(key)+'<h3>'+t+'</h3><p>'+p+'</p>'+skillLine(skills)+'</div>').join('')}</div>
@@ -753,7 +753,7 @@ function appliedAI(part){
  <div class="line"><a class="more" href="#contact">Get in touch ↗</a>${i<3?'<a class="more" href="#home/applied-ai/'+(i+1)+'">'+aiTopics[i+1][0]+' →</a>':'<a class="more" href="#resume/2">All skills →</a>'}</div>
  </div>`
 }
-const tech=[['Web & mobile','TypeScript|JavaScript|React|Next.js|Vue.js|React Native|Expo'],['Backend & data','Node.js|Express|NestJS|GraphQL|REST|PostgreSQL|Prisma|MongoDB|Redis|BullMQ'],['Applied AI & agents','AI translation|OpenAI|Anthropic|Gemini|Prompt engineering|Agentic loops|Tool calling|Agent harness|RAG|HyDE|Pinecone|Reranking|Langfuse|Evals|Human handoff|Model fallback'],['Testing & delivery','Jest|Playwright|Docker|Azure DevOps|CI/CD']]
+const tech=[['Web & mobile','TypeScript|JavaScript|React|Next.js|Vue.js|React Native|Expo'],['Backend & data','Node.js|Express|NestJS|GraphQL|REST|PostgreSQL|Prisma|MongoDB|Redis|BullMQ'],['Applied AI & agents','OpenAI|Anthropic|Gemini|Prompt engineering|Agentic loops|Tool calling|Agent harness|RAG|HyDE|Pinecone|Reranking|Langfuse|Evals|Human handoff|Model fallback'],['Testing & delivery','Jest|Playwright|Docker|Azure DevOps|CI/CD']]
 const toolsList=[['Version control','Git & GitHub'],['Containers','Docker'],['Cloud & delivery','Microsoft Azure, Azure DevOps, CI/CD'],['Coding tools','VS Code, Cursor, Conductor'],['Project management','Linear, Jira'],['Design & prototyping','Figma'],['Documentation','Notion']]
 const strengths=[['Technical leadership','When I lead a project, I make sure the engineers, designers and product team agree on what we can ship and what we’ll leave for later.'],['Product development','I like to walk through a feature with the team from the user’s side. What are they trying to do? If something goes wrong, can they pick up where they left off?'],['Mentoring & code review','In a code review, I try to explain why I’d change something. If it’s just a matter of taste, I say so.'],['Languages','I speak Albanian and English.']]
 function resumePage(i){
