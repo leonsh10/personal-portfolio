@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Leon Shala – Technical Lead &amp; Senior Software Engineer</title>
-<meta name=description content="I’m Leon Shala, a full-stack engineer and tech lead in Pristina, Kosovo. I build web and mobile apps, develop AI assistants and write about engineering.">
+<meta name=description content="I’m Leon Shala, a full-stack engineer and tech lead in Pristina, Kosovo. I build web and mobile apps and use AI to make everyday work easier.">
 <meta name="theme-color" content="#11121d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314151f'/%3E%3Cpath d='M18 14v34h28' stroke='%23ff69a8' stroke-width='8' fill='none'/%3E%3Ccircle cx='44' cy='20' r='6' fill='%23be9aff'/%3E%3C/svg%3E">
 <style>
@@ -400,6 +400,9 @@ section:has(.reader-nav){scroll-padding-top:80px}
  .ai-feature{padding:15px}
  .ai-detail .filters{grid-template-columns:repeat(2,1fr)}
 }
+@media(min-width:801px){
+ section:has(.services){padding-block:min(var(--pad),4.4svh)}
+}
 @media(min-width:801px) and (max-height:805px){
  section:has(.services,.ai-detail){padding-block:clamp(18px,3.8svh,30px)}
  .services .back,.ai-detail .back{margin-bottom:10px}
@@ -436,7 +439,7 @@ const jobs=[
     "2026 – Present",
     "Aios Medical (Fella Health)",
     "Software Engineer · Applied AI",
-    "I build and evaluate the AI agent that helps patients with support requests. I also work on ClinicOS, from the dashboard the care team uses to the services behind it.",
+    "I work on the ClinicOS dashboard and its backend. I added AI translation so the care team can translate text without switching apps. Most of my time goes into building and testing the agent that helps patients with support requests.",
     "React|Next.js|NestJS|GraphQL|Langfuse"
   ],
   [
@@ -471,7 +474,7 @@ const jobs=[
     "Skills",
     "Tools I use",
     "Development and delivery",
-    "My work spans web and mobile development, backend services and applied AI. I build and evaluate agents, from retrieval and tool calls to handoffs between people and software.",
+    "I build web and mobile apps and the services behind them. I also work on AI translation, search and support agents.",
     "Jest|Playwright|GitHub|Docker|Azure|Figma|Linear|Jira|Notion"
   ]
 ]
@@ -698,7 +701,7 @@ function restorePlace(tab,slug,hash){
  if(first&&first.matches('.hero,.reading'))first.classList.add('arrive')
  requestAnimationFrame(track)
 }
-const about="<div class=\"hero\"><div class=\"hello\">Hi, I’m Leon.</div><h2><span>I like making </span><span><mark>complex things</mark> </span><span>feel simple.</span></h2><p>What happens if you lose signal just as you tap Save? When should an AI assistant ask a person to take over? Those are the kinds of questions I love working on as a full-stack engineer.</p><div class=\"actions\"><a class=\"cta\" href=\"#works\">See my work <svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14m-6-6 6 6-6 6\"/></svg></a><a href=\"#home/services\" class=\"secondary\">What I do <svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 19 19 5M6 5h13v13\"/></svg></a></div><div class=\"stats\"><div><b>15<i>+</i></b>Projects <br>shipped</div><div><b>5<i>+</i></b>Years of <br>experience</div><div><b>3<i>+</i></b>Teams <br>led</div></div></div>"
+const about="<div class=\"hero\"><div class=\"hello\">Hi, I’m Leon.</div><h2><span>I like making </span><span><mark>complex things</mark> </span><span>feel simple.</span></h2><p>Which part of your workday would you like back? I build web and mobile apps and use AI to take repetitive tasks off people’s hands.</p><div class=\"actions\"><a class=\"cta\" href=\"#works\">See my work <svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14m-6-6 6 6-6 6\"/></svg></a><a href=\"#home/services\" class=\"secondary\">What I do <svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 19 19 5M6 5h13v13\"/></svg></a></div><div class=\"stats\"><div><b>15<i>+</i></b>Projects <br>shipped</div><div><b>5<i>+</i></b>Years of <br>experience</div><div><b>3<i>+</i></b>Teams <br>led</div></div></div>"
 // A bundle of continuous paths forms the loop illustration. Only the light trails animate.
 function loopArt(){
  const tau=Math.PI*2
@@ -725,32 +728,32 @@ const services=`<div class="services">
  <div class="service-head"><h2>What I do</h2><a class="secondary" href="#contact">Get in touch ↗</a></div>
  <a class="ai-feature" href="#home/applied-ai">
   ${loopArt()}
-  <h3>Applied AI <mark>&amp; agents</mark></h3>
-  <p>I build and test AI agents. What interests me most is how they decide when to act, ask a question or bring in a person.</p>
-  ${skillLine('RAG|Pinecone|Agentic loops|Tool calls|Harnesses|Evals')}
+  <h3>AI for <mark>everyday work</mark></h3>
+  <p>I build AI into the tools people already use. I’ve added translation to a clinical dashboard and built an agent that handles routine support requests.</p>
+  ${skillLine('Translation|Knowledge search|AI agents')}
   <span class="ai-link">How I build agents <span aria-hidden="true">→</span></span>
  </a>
  <div class="specialties">${specialties.map(([key,t,p,skills])=>'<div>'+icon(key)+'<h3>'+t+'</h3><p>'+p+'</p>'+skillLine(skills)+'</div>').join('')}</div>
 </div>`
 const aiTopics=[
- ['RAG','What does the agent need to know?','People rarely phrase a question the way a help article is written. I work on finding the right information even when the words are different.','Semantic search|HyDE|Reranking'],
- ['Agent loop','What should happen next?','Sometimes a quick lookup is enough. Other times the agent needs to ask a follow-up question or bring in a person. I build the loop that lets it make that choice as the conversation unfolds.','Agentic loops|Tool calls|Human handoff'],
- ['Harness','What keeps the conversation on track?','I build the harness around the model. It keeps track of the conversation, runs the tools and lets me trace what happened when a reply looks off.','Agent harness|Langfuse|Model fallback'],
- ['Evals','Did the agent do what it said it did?','A reply can sound spot on even when the agent picked the wrong tool. I test the decisions along the way as well as the answer someone reads.','Evaluation harness|Tool-call evals|Response validation']
+ ['RAG','How does the agent find the right information?','People rarely use the same words as a help article. With HyDE, I use a draft answer to search for articles and past support cases. I rerank the matches so the agent can base its reply on the most relevant sources.','RAG|Pinecone|HyDE|Reranking'],
+ ['Agent loop','When should the agent act?','If someone asks about an order, the agent can look it up. What happens next depends on what comes back. I build the agentic loop that lets it call another tool, ask a follow-up question or hand the conversation to a person.','Agentic loops|Tool calls|Human handoff'],
+ ['Harness','How do I follow the agent’s decisions?','I build the harness that keeps track of the conversation and runs the tools the agent calls. When a reply looks off, I can follow the trace in Langfuse and see exactly what each tool returned.','Agent harness|Langfuse tracing|Model fallback'],
+ ['Evals','Did the agent do what it said it did?','A reply can sound convincing even when the agent picked the wrong tool. I replay de-identified conversations and check the tool calls, the actions the agent took and the reply someone would read.','Evaluation harness|Tool-call evals|Response validation']
 ]
 function appliedAI(part){
  const i=['1','2','3'].includes(part)?Number(part):0
  const [,title,body,skills]=aiTopics[i]
  return `<div class="ai-detail">
  <a class="back" href="#home/services">← What I do</a>
- <h2>Applied AI <mark>&amp; agents</mark></h2>
+ <h2>How I build <mark>AI agents</mark></h2>
  <div class="filters" role="group" aria-label="Applied AI topics">${aiTopics.map(([name],n)=>'<a '+(i===n?'class="active" aria-current="page" ':'')+'href="#home/applied-ai'+(n?'/'+n:'')+'">'+name+'</a>').join('')}</div>
  <div class="ai-note"><h3>${title}</h3><p>${body}</p></div>
  ${tags(skills)}
  <div class="line"><a class="more" href="#contact">Get in touch ↗</a>${i<3?'<a class="more" href="#home/applied-ai/'+(i+1)+'">'+aiTopics[i+1][0]+' →</a>':'<a class="more" href="#resume/2">All skills →</a>'}</div>
  </div>`
 }
-const tech=[['Web & mobile','TypeScript|JavaScript|React|Next.js|Vue.js|React Native|Expo'],['Backend & data','Node.js|Express|NestJS|GraphQL|REST|PostgreSQL|Prisma|MongoDB|Redis|BullMQ'],['Applied AI & agents','OpenAI|Anthropic|Gemini|Agentic loops|Tool calling|Agent harness|RAG|HyDE|Pinecone|Reranking|Langfuse|Evals'],['Testing & delivery','Jest|Playwright|Docker|Azure DevOps|CI/CD']]
+const tech=[['Web & mobile','TypeScript|JavaScript|React|Next.js|Vue.js|React Native|Expo'],['Backend & data','Node.js|Express|NestJS|GraphQL|REST|PostgreSQL|Prisma|MongoDB|Redis|BullMQ'],['Applied AI & agents','AI translation|OpenAI|Anthropic|Gemini|Prompt engineering|Agentic loops|Tool calling|Agent harness|RAG|HyDE|Pinecone|Reranking|Langfuse|Evals|Human handoff|Model fallback'],['Testing & delivery','Jest|Playwright|Docker|Azure DevOps|CI/CD']]
 const toolsList=[['Version control','Git & GitHub'],['Containers','Docker'],['Cloud & delivery','Microsoft Azure, Azure DevOps, CI/CD'],['Coding tools','VS Code, Cursor, Conductor'],['Project management','Linear, Jira'],['Design & prototyping','Figma'],['Documentation','Notion']]
 const strengths=[['Technical leadership','When I lead a project, I make sure the engineers, designers and product team agree on what we can ship and what we’ll leave for later.'],['Product development','I like to walk through a feature with the team from the user’s side. What are they trying to do? If something goes wrong, can they pick up where they left off?'],['Mentoring & code review','In a code review, I try to explain why I’d change something. If it’s just a matter of taste, I say so.'],['Languages','I speak Albanian and English.']]
 function resumePage(i){
