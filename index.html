@@ -344,7 +344,7 @@ section:has(.reader-nav){scroll-padding-top:80px}
 .ai-feature:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(var(--violet) .8px,transparent 1px) 0 0/15px 15px;mask-image:linear-gradient(90deg,transparent 50%,#000);opacity:.3}
 .ai-feature h3{font-size:clamp(24px,4.2cqi,31px);margin:0 0 10px;color:var(--ink);letter-spacing:-.04em}
 .ai-feature p{line-height:1.55}
-.agent-orbit{position:absolute;z-index:-1;right:1%;top:50%;transform:translateY(-50%);width:31%;height:auto;color:var(--ink);filter:drop-shadow(0 0 10px #9353ee44)}
+.agent-orbit{position:absolute;z-index:-1;right:1%;top:50%;transform:translateY(-50%);width:31%;height:auto;max-height:94%;color:var(--ink);filter:drop-shadow(0 0 10px #9353ee44)}
 .sparks path{stroke-dashoffset:7;animation:travel 8s linear infinite paused}
 .sparks path:nth-child(2){animation-delay:-2s}.sparks path:nth-child(3){animation-delay:-4s}.sparks path:nth-child(4){animation-delay:-6s}
 @keyframes travel{to{stroke-dashoffset:-93}}
@@ -357,10 +357,18 @@ section:has(.reader-nav){scroll-padding-top:80px}
 .specialties svg{color:var(--violet);height:23px;width:23px}
 .specialties h3{font-size:clamp(16px,2.72cqi,20px);margin:10px 0 8px}
 .specialties p{font-size:15px;line-height:1.55}
-.ai-detail .example{display:flex;flex-wrap:wrap;align-items:center;gap:5px 18px;padding:11px 16px;margin:20px 0 0;border-left:2px solid var(--pink);border-radius:0 10px 10px 0;background:linear-gradient(105deg,#f267af12,#8464fb10);font-size:18px;font-weight:550}
-.example span{font:600 11px/1.45 var(--mono);text-transform:uppercase;letter-spacing:1px;color:var(--pink)}
+.skill-line{--dot-gap:19px;display:flex;flex-wrap:wrap;gap:3px var(--dot-gap);overflow:hidden;font-size:13px;line-height:1.5;font-weight:550;color:var(--violet);margin-top:12px}
+.skill-line span{position:relative;display:inline-flex;align-items:center;white-space:nowrap}
+.skill-line span::before{content:"";position:absolute;right:calc(100% + (var(--dot-gap) - 3px)/2);width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.6}
+.specialties>div{display:flex;flex-direction:column;align-items:start}
+.specialties p{flex:1}
+.specialties .skill-line{font-size:12.5px}
+.specialties .skill-line{--dot-gap:15px;max-width:100%}
+.ai-note{padding:clamp(18px,4cqi,30px);border-radius:18px;border:1px solid var(--rule);background:linear-gradient(115deg,#e358a80c,#8060ff0c)}
+.ai-note h3{font-size:clamp(21px,4.3cqi,30px);margin:0 0 12px;text-wrap:balance}
+.ai-note p{max-width:58ch;line-height:1.7}
 .ai-detail .filters{margin:18px 0 22px}
-.ai-detail p+p{margin-top:13px}
+
 .ai-detail .line{padding-top:15px;border-top:1px solid var(--rule)}
 @container (max-width:610px){
  .ai-feature{padding:18px 30% 18px 18px;margin:17px 0 21px}
@@ -373,10 +381,12 @@ section:has(.reader-nav){scroll-padding-top:80px}
  .specialties{grid-template-columns:1fr;gap:15px}
  .specialties>div{display:grid;grid-template-columns:24px 1fr;gap:5px 11px}
  .specialties h3{margin:0;font-size:17px;align-self:center}
- .specialties p{grid-column:2}
+ .specialties p,.specialties .skill-line{grid-column:2}
+ .specialties .skill-line{margin-top:2px}
+ .skill-line{font-size:12.5px}
  .specialties svg{width:20px;height:20px}
  .ai-feature{padding:17px}
- .agent-orbit{width:100px;right:4px;top:34px}
+ .agent-orbit{width:84px;right:5px;top:36px;max-height:66px}
  .ai-feature h3{font-size:22px;margin:3px 0 23px;max-width:calc(100% - 66px)}
  .ai-feature p{font-size:15px}
  .ai-feature:before{mask-image:linear-gradient(200deg,black,transparent 47%)}
@@ -386,7 +396,7 @@ section:has(.reader-nav){scroll-padding-top:80px}
 }
 @container (max-width:355px){
  .service-head h2{font-size:26px}.service-head .secondary{font-size:12px;padding:7px 9px}
- .agent-orbit{width:76px;top:32px}.ai-feature h3{font-size:20px;margin:1px 0 20px}
+ .agent-orbit{width:71px;top:33px;max-height:58px}.ai-feature h3{font-size:20px;margin:1px 0 20px}
  .ai-feature{padding:15px}
  .ai-detail .filters{grid-template-columns:repeat(2,1fr)}
 }
@@ -394,8 +404,10 @@ section:has(.reader-nav){scroll-padding-top:80px}
  section:has(.services,.ai-detail){padding-block:clamp(18px,3.8svh,30px)}
  .services .back,.ai-detail .back{margin-bottom:10px}
  .ai-feature{margin-block:15px 20px;padding-block:16px}
+ .skill-line{margin-top:7px}
+ .specialties p{font-size:14.5px;line-height:1.45}
  .ai-link{margin-top:10px}
- .ai-detail .example,.ai-detail .filters,.ai-detail .line,.ai-detail .tags{margin-block:12px}
+ .ai-detail .filters,.ai-detail .line,.ai-detail .tags{margin-block:12px}
  .ai-detail p{font-size:15px}
 }
 @media(min-width:801px) and (max-height:670px){
@@ -404,7 +416,7 @@ section:has(.reader-nav){scroll-padding-top:80px}
  .specialties p,.ai-feature p{font-size:14px}
  .specialties h3{margin-block:6px}
  .ai-feature{margin-block:12px 15px;padding-block:13px}
- .agent-orbit{max-height:100%}
+
 }
 </style>
 <div id="ambient" aria-hidden="true"><canvas id="waves"></canvas></div><main><div id="shell"><div class="rail"><nav aria-label="Portfolio"></nav><div class="switches"><button id="theme" aria-label="Switch theme"></button><button id="motion" aria-label="Pause background animation"></button></div></div><aside><div class="portrait"><img src="leon-shala.webp" alt="Leon Shala" fetchpriority="high"></div><div><h1>Leon Shala</h1><div id="role">Software Engineer &amp; Tech Lead</div><div class="location"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0M14.4 10a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 1 1 4.8 0"/></svg>Pristina, Kosovo</div></div><div id=social><a href="https://www.linkedin.com/in/leonshala/" aria-label=LinkedIn>in</a><a href="https://github.com/leonsh10" aria-label=GitHub><svg viewBox="0 0 24 24"><path d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.4.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.8 1.4 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.7 8c-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.4 1.3a12 12 0 0 1 6.1 0c2.3-1.6 3.3-1.3 3.3-1.3.7 1.7.3 3 .2 3.3a4.7 4.7 0 0 1 1.2 3.3c0 4.7-2.8 5.7-5.5 6 .5.4.9 1.1.9 2.3v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 0"/></svg></a><a href="https://www.facebook.com/LeonshalaLb/" aria-label=Facebook>f</a></div><footer><a download aria-label="Download CV" href="Leon_Shala_CV.pdf"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span><span class="long-label">Download </span>CV</span></a><a href="#contact">Contact me <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer></aside><div class="panel"><div id="progress" aria-hidden="true"></div><section tabindex="-1" aria-label="Portfolio content"></section><button class="round" hidden id="up" aria-label="Back to top" title="Back to top"></button></div></div></main>
@@ -424,7 +436,7 @@ const jobs=[
     "2026 – Present",
     "Aios Medical (Fella Health)",
     "Software Engineer · Applied AI",
-    "I build and test the AI assistant that helps patients with orders, refunds and subscriptions. I use 748 de-identified conversations to check what the assistant says, which actions it takes and when it brings in the care team. I also work on the ClinicOS dashboard and the APIs behind it.",
+    "I build and evaluate the AI agent that helps patients with support requests. I also work on ClinicOS, from the dashboard the care team uses to the services behind it.",
     "React|Next.js|NestJS|GraphQL|Langfuse"
   ],
   [
@@ -459,7 +471,7 @@ const jobs=[
     "Skills",
     "Tools I use",
     "Development and delivery",
-    "I use TypeScript with React and Next.js for web apps. On the backend, I work with NestJS, GraphQL, PostgreSQL, Redis and BullMQ.",
+    "My work spans web and mobile development, backend services and applied AI. I build and evaluate agents, from retrieval and tool calls to handoffs between people and software.",
     "Jest|Playwright|GitHub|Docker|Azure|Figma|Linear|Jira|Notion"
   ]
 ]
@@ -702,10 +714,11 @@ function loopArt(){
  })
  return '<svg class="agent-orbit" aria-hidden="true" viewBox="0 0 224 202" fill="none"><defs><linearGradient id="loop-color" x1="0" y1=".2" x2="1" y2=".8"><stop stop-color="var(--pink)"/><stop offset=".5" stop-color="var(--violet)"/><stop offset="1" stop-color="#728bff"/></linearGradient></defs><g stroke="url(#loop-color)" stroke-width=".88" opacity=".76">'+strands.join('')+'</g><g class="sparks" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" stroke-dasharray=".35 99.65">'+[0,9,18,27].map(i=>strands[i]).join('')+'</g></svg>'
 }
+const skillLine=list=>'<div class="skill-line">'+list.split('|').map(label=>'<span>'+label+'</span>').join('')+'</div>'
 const specialties=[
- ['code','Web & mobile','I build web apps with React, Next.js and Vue, and mobile apps with React Native and Expo.'],
- ['data','Backend & APIs','I build APIs with NestJS and GraphQL, store data in PostgreSQL and run background jobs with Redis and BullMQ.'],
- ['team','Technical leadership','I help teams decide what to build first, work through design choices and review code before a release.']
+ ['code','Web & mobile','I build everything from shopping apps you use on the go to dashboards you spend all day in.','React|Vue|React Native'],
+ ['data','Backend & APIs','I write the APIs that keep apps in sync and the jobs that keep running after you close them.','NestJS|GraphQL|Redis'],
+ ['team','Technical leadership','I’ve gone from writing the first lines of code to leading the team that ships the product.','Architecture|Mentoring']
 ]
 const services=`<div class="services">
  <a class="back" href="#home">← About</a>
@@ -713,26 +726,26 @@ const services=`<div class="services">
  <a class="ai-feature" href="#home/applied-ai">
   ${loopArt()}
   <h3>Applied AI <mark>&amp; agents</mark></h3>
-  <p>I use Pinecone for RAG and build the loop that lets agents call tools. My eval harness tests their decisions across 748 de-identified conversations.</p>
-  <span class="ai-link">Inside the agent loop <span aria-hidden="true">→</span></span>
+  <p>I build and test AI agents. What interests me most is how they decide when to act, ask a question or bring in a person.</p>
+  ${skillLine('RAG|Pinecone|Agentic loops|Tool calls|Harnesses|Evals')}
+  <span class="ai-link">How I build agents <span aria-hidden="true">→</span></span>
  </a>
- <div class="specialties">${specialties.map(([key,t,p])=>'<div>'+icon(key)+'<h3>'+t+'</h3><p>'+p+'</p></div>').join('')}</div>
+ <div class="specialties">${specialties.map(([key,t,p,skills])=>'<div>'+icon(key)+'<h3>'+t+'</h3><p>'+p+'</p>'+skillLine(skills)+'</div>').join('')}</div>
 </div>`
 const aiTopics=[
- ['RAG','Finding the right context','I use retrieval-augmented generation (RAG) to give the agent relevant help articles and past support cases. With HyDE, I generate a possible answer and use it to search Pinecone. I then rerank the matches.','For a refund question, an article can explain the policy. Only an order lookup can tell us what happened to this person’s money.','HyDE|Pinecone|Reranking'],
- ['Agent loop','Choosing the next tool call','I build the agentic loop that lets the model choose a tool, read its result and decide whether to call another tool, reply or bring in a person.','If someone asks where their refund is, the agent needs to check the order. Issuing another refund would be a very expensive way to misunderstand the question.','Tool calling|Agentic loops|Human handoff'],
- ['Harness','What runs around the model','I build the harness that gives the agent its tools and conversation history, runs each tool call and passes the result back to the model. I trace those steps in Langfuse so I can see how the agent reached a decision.','If an order lookup fails, I want to see exactly what the tool returned. A failed lookup and an order with no refund are two very different things.','Agent harness|Langfuse|Response validation'],
- ['Evals','Testing more than the reply','I run evals on 748 de-identified conversations. I check which tools the agent calls, what actions it takes and whether its reply matches the results.','An agent can write a reassuring answer about a refund it never checked. That’s why I evaluate the tool calls alongside the words the customer sees.','Evaluation harness|Tool-call evals|Response evals']
+ ['RAG','What does the agent need to know?','People rarely phrase a question the way a help article is written. I work on finding the right information even when the words are different.','Semantic search|HyDE|Reranking'],
+ ['Agent loop','What should happen next?','Sometimes a quick lookup is enough. Other times the agent needs to ask a follow-up question or bring in a person. I build the loop that lets it make that choice as the conversation unfolds.','Agentic loops|Tool calls|Human handoff'],
+ ['Harness','What keeps the conversation on track?','I build the harness around the model. It keeps track of the conversation, runs the tools and lets me trace what happened when a reply looks off.','Agent harness|Langfuse|Model fallback'],
+ ['Evals','Did the agent do what it said it did?','A reply can sound spot on even when the agent picked the wrong tool. I test the decisions along the way as well as the answer someone reads.','Evaluation harness|Tool-call evals|Response validation']
 ]
 function appliedAI(part){
  const i=['1','2','3'].includes(part)?Number(part):0
- const [,title,body,example,skills]=aiTopics[i]
+ const [,title,body,skills]=aiTopics[i]
  return `<div class="ai-detail">
  <a class="back" href="#home/services">← What I do</a>
  <h2>Applied AI <mark>&amp; agents</mark></h2>
- <div class="example"><span>Example request</span>“Where’s my refund?”</div>
  <div class="filters" role="group" aria-label="Applied AI topics">${aiTopics.map(([name],n)=>'<a '+(i===n?'class="active" aria-current="page" ':'')+'href="#home/applied-ai'+(n?'/'+n:'')+'">'+name+'</a>').join('')}</div>
- <h3>${title}</h3><p>${body}</p><p>${example}</p>
+ <div class="ai-note"><h3>${title}</h3><p>${body}</p></div>
  ${tags(skills)}
  <div class="line"><a class="more" href="#contact">Get in touch ↗</a>${i<3?'<a class="more" href="#home/applied-ai/'+(i+1)+'">'+aiTopics[i+1][0]+' →</a>':'<a class="more" href="#resume/2">All skills →</a>'}</div>
  </div>`
