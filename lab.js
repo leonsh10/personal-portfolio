@@ -43,65 +43,141 @@ function architectureDemo(el,key){
  buttons.forEach((btn,n)=>btn.onclick=()=>choose(n))
  choose(selected)
 }
-const lookup=['Order lookup','Order #482 · $39 · returned to store']
-const policy=['Retrieve policy','The return is eligible for a refund.']
-const refund=['Issue refund','Refund R-82 recorded once for $39.']
-const checked=['Validate reply','The reply matches the recorded result.']
 const scenarios={
- success:['Successful refund','Can you refund my returned order #482?',[lookup,policy,refund,checked],'Your $39 refund was issued. Your reference is R-82.'],
- validation:['Failed validation','Has my refund gone through?',[lookup,['Check refund','Refund status is pending.'],['Reject draft','“Your refund is complete” contradicts the tool result.','warn'],['Regenerate','Use the current status and remove the completion claim.'],checked],'Your refund is still pending. I can’t confirm completion yet.'],
- outage:['Provider outage','Can you check the refund for order #482?',[lookup,['Primary model offline','Provider A timed out. Retry after a delay.','warn'],['Retry failed','Save conversation and tool history.','warn'],['Switch to provider B','Restore the order reference and continue.'],['Check refund','R-82 · $39 · issued'],checked],'I checked order #482. We’ve issued a $39 refund.'],
- handoff:['Human escalation','Can you refund my partner’s order?',[['Check ownership','The order belongs to a different account.','warn'],['Stop automated actions','No order details shared. No payment changes.'],['Transfer to support','A person needs to verify permission.']],'I’ll connect you with a teammate who can help verify the account.'],
- duplicate:['Duplicate request','It timed out. Can you try the refund again?',[lookup,['Repeat request','The client reused the original request key.'],['Find existing result','R-82 already exists. Skip the second refund.','warn'],['Check total','Two attempts · one refund · $39 total'],checked],'The first attempt worked. I found your $39 refund and didn’t send another.']
+ success:'Successful refund',validation:'Failed validation',outage:'Provider outage',
+ handoff:'Human escalation',duplicate:'Duplicate request',intermittent:'Intermittent faults'
 }
 function playground(el,sub){
- const key=Object.hasOwn(scenarios,sub)?sub:'success'
- el.innerHTML=`<p class="intro">A fictional store, simulated tools and no real transactions.</p>
- <div class="runner">
- <div class="run-controls"><label>Scenario<select id="scenario">${Object.entries(scenarios).map(([k,[name]])=>`<option value="${k}" ${k===key?'selected':''}>${name}</option>`).join('')}</select></label>
- <button class="cta" id="start"></button></div><div class="prompt"></div>
+ const key=Object.hasOwn(scenarios,sub)?sub:'outage'
+ const engine=ReliabilityLab
+ const range=(title,name,min,max,step=1,unit='')=>`<label class="slider"><span>${title} <output data-for="${name}"></output></span><input type="range" name="${name}" min="${min}" max="${max}" step="${step}" data-unit="${unit}"></label>`
+ el.innerHTML=`<div class="lab-legend"><span>Reliability lab</span><a href="https://github.com/leonsh10/personal-portfolio/tree/main/reliability-lab" target="_blank" rel="noopener">Source & tests ↗</a></div>
+ <p class="intro">A simulated $39 refund. Change the rules and follow one request or compare 100 trials.</p>
+ <div class="lab-desk">
+ <div class="controls">
+ <label>Scenario<select id="scenario">${Object.entries(scenarios).map(([k,name])=>`<option value="${k}" ${k===key?'selected':''}>${name}</option>`).join('')}</select></label>
+ <div class="pair-label">Provider availability</div><div class="toggles">${['A','B'].map(id=>`<button data-provider="${id}"></button>`).join('')}</div>
+ ${range('Retries per provider','retries',0,3)}
+ ${range('Failure probability','failure',0,100,5,'%')}
+ <details class="advanced"><summary>More controls</summary>
+ <label>Provider order<select name="primary"><option value="A">A → B</option><option value="B">B → A</option></select></label>
+ ${range('A latency','latencyA',50,2500,50,' ms')}
+ ${range('B latency','latencyB',50,2500,50,' ms')}
+ ${range('Invalid drafts','rejectedDrafts',0,2)}
+ ${range('Refund attempts','copies',1,5)}
+ <label class="permission"><input type="checkbox" name="authorized"> Order owner verified</label>
+ </details>
+ <div class="runline"><button class="cta" id="start">Run scenario</button><button class="reset" aria-label="Reset scenario" title="Reset scenario">↺</button></div>
+ </div>
+ <div class="monitor">
  <div class="trace-head"><small>Execution trace</small><span id="count"></span></div>
- <ol id="steps"></ol><div id="outcome" role="status"></div></div>`
- const select=el.querySelector('select'), start=el.querySelector('#start'),list=el.querySelector('ol'), result=el.querySelector('#outcome'), count=el.querySelector('#count')
- let running=false
- function reset(){
-  stopRun()
-  running=false
-  const [name,prompt,steps]=scenarios[select.value]
-  el.querySelector('.prompt').textContent='“'+prompt+'”'
-  list.innerHTML=steps.map(([t])=>`<li><b>${t}</b><span></span></li>`).join('')
-  result.textContent=''
-  count.textContent='Ready'
-  start.textContent=select.value==='outage'?'Simulate outage':'Run scenario'
+ <div class="counters"></div>
+ <div id="outcome" role="status"></div><ol id="steps"></ol>
+ </div></div>
+ <details class="benchmark"><summary>Compare 100 trials <span>vs. zero retries</span></summary>
+ <p>Each policy gets the same simulated requests and provider faults. The only difference is how often it retries. Times include handoffs up to the point of transfer.</p>
+ <div class="totals"></div><div class="lab-legend"><span>Seeds 42–141</span><button class="save-data">Download JSON ↓</button></div></details>
+ <p class="model-note">Local simulation with a virtual clock. No real orders, model calls or production measurements. <a href="#blog/retry-budget">How I’d choose a retry limit →</a></p>`
+ const one=q=>el.querySelector(q)
+ const scenario=one('#scenario'),start=one('#start'),steps=one('#steps'),result=one('#outcome'),count=one('#count')
+ let settings, running=false, report
+ function paintSummary(ms=0,attempts=0,refunds=0){
+   one('.counters').innerHTML=[['Elapsed',(ms/1000).toFixed(2)+'s'],['Model calls',attempts],['Refunds',refunds]]
+     .map(([title,value])=>`<span>${title}<b>${value}</b></span>`).join('')
  }
- select.onchange=()=>{
-  history.replaceState(null,'','#ai/playground/'+select.value)
-  reset()
+ function compare(){
+   const base=engine.batch({...settings,retries:0}), trial=engine.batch(settings)
+   report={scenario:scenario.value,simulation:true,settings,base,trial,example:engine.simulate(settings)}
+   const rows=[['Resolved','resolved'],['Handoffs','handoffs'],['Model calls','attempts'],['P95 time','p95'],['Duplicates blocked','duplicates']]
+   one('.totals').innerHTML=`<table><thead><tr><th>Metric</th><th>No retries</th><th>Current</th></tr></thead>
+     <tbody>${rows.map(([label,k])=>`<tr><th>${label}</th><td>${base[k]}${k==='p95'?' ms':''}</td><td>${trial[k]}${k==='p95'?' ms':''}</td></tr>`).join('')}</tbody></table>`
+ }
+ function reset(){
+   stopRun()
+   running=false
+   el.querySelectorAll('[data-provider]').forEach(btn=>{
+     const id=btn.dataset.provider, online=settings['available'+id]
+     btn.setAttribute('aria-pressed',online)
+     btn.textContent=id+(online?' online':' offline')
+   })
+   el.querySelectorAll('input,select[name]').forEach(input=>{
+     const value=settings[input.name]
+     if(input.type==='checkbox')input.checked=value
+     else input.value=value
+     if(input.type==='range'){
+      const label=value+input.dataset.unit
+      one('[data-for="'+input.name+'"]').textContent=label
+      input.setAttribute('aria-valuetext',label)
+     }
+   })
+   count.textContent='Ready'
+   start.textContent=settings.availableA&&settings.availableB?'Run scenario':'Simulate outage'
+   paintSummary()
+   steps.innerHTML=''
+   result.textContent=''
+   const p=settings.primary,q=p==='A'?'B':'A'
+   const hint=!settings.authorized?'The order belongs to another account. Can a refund go through?':
+     settings.copies>1?'Several requests share one refund key. Watch the refund count.':
+     settings.rejectedDrafts?'Can we correct a bad reply without repeating the payment?':
+     settings.failure?'Each call can time out. Compare 100 trials below.':
+     'Which provider will handle the request?'
+   one('.monitor .route-box')?.remove()
+   steps.insertAdjacentHTML('beforebegin',`<div class="route-box"><div><i class="${settings['available'+p]?'':'down'}">${p}</i> → <i class="${settings['available'+q]?'':'down'}">${q}</i></div><p>${hint}</p></div>`)
+   compare()
+ }
+ function preset(){
+   settings=engine.options(engine.presets[scenario.value])
+   reset()
+ }
+ scenario.onchange=()=>{
+   history.replaceState(null,'','#ai/playground/'+scenario.value)
+   preset()
+ }
+ el.querySelectorAll('[data-provider]').forEach(btn=>btn.onclick=()=>{
+   const k='available'+btn.dataset.provider
+   settings[k]=!settings[k]
+   reset()
+ })
+ el.querySelectorAll('input,select[name]').forEach(field=>field.oninput=()=>{
+   settings[field.name]=field.type==='checkbox'?field.checked:field.type==='range'?Number(field.value):field.value
+   reset()
+ })
+ one('.reset').onclick=preset
+ one('.save-data').onclick=()=>{
+   const link=document.createElement('a')
+   link.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}))
+   link.download='simulated-results.json'
+   link.click()
+   setTimeout(()=>URL.revokeObjectURL(link.href),1000)
  }
  start.onclick=()=>{
-  const finishNow=running||paused||reduce.matches
-  reset()
-  const [,prompt,steps,reply]=scenarios[select.value]
-  running=true
-  start.textContent='Show result'
-  let i=0
-  function advance(){
-   const [,description,tone]=steps[i]
-   const row=list.children[i++]
-   row.className=tone||'done'
-   row.lastChild.textContent=description
-   count.textContent=i+' / '+steps.length
-   if(i===steps.length){
-    running=false
-    count.textContent='Complete'
-    result.innerHTML='<b>Agent</b> '+reply
-    start.textContent='Replay'
-   }else if(finishNow||paused||reduce.matches)advance()
-   else runTimer=setTimeout(advance,700)
-  }
-  advance()
+   const immediate=running||paused||reduce.matches
+   reset()
+   const run=report.example
+   running=true
+   one('.route-box').remove()
+   start.textContent='Show result'
+   let i=0,calls=0,refunds=0
+   function advance(){
+     const event=run.events[i++]
+     if(event.stage.startsWith('Provider '))calls++
+     if(event.stage==='Refund issued')refunds++
+     paintSummary(event.at,calls,refunds)
+     steps.insertAdjacentHTML('beforeend',`<li class="${event.tone}"><b>${event.stage}</b><time>+${event.cost} ms</time><span>${event.detail}</span></li>`)
+     count.textContent=i+' / '+run.events.length
+     if(i===run.events.length){
+       running=false
+       count.textContent='Complete'
+       start.textContent='Replay'
+       paintSummary(run.metrics.ms,run.metrics.attempts,run.metrics.refunds)
+       result.innerHTML='<b>'+(run.status==='resolved'?'Reply':'Handoff')+'</b> '+run.message
+     }else if(immediate||paused||reduce.matches)advance()
+     else runTimer=setTimeout(advance,300)
+   }
+   advance()
+   if (one('.monitor').getBoundingClientRect().top>innerHeight*.65) one('.monitor').scrollIntoView({block:'start',behavior:reduce.matches||paused?'instant':'smooth'})
  }
- reset()
+ preset()
 }
 const configs=[
  ['Baseline',.012,1.9,84,90],['Version 2',.018,2.3,95,98],['Lightweight',.006,1.2,87,93]
@@ -111,7 +187,7 @@ function evaluations(el){
  <div class="bench">
  <div class="compare">${['Reference','Compare with'].map((name,i)=>`<label>${name}<select>${configs.map(([label],j)=>`<option value="${j}" ${i===j?'selected':''}>${label}</option>`).join('')}</select></label>`).join('')}</div>
  <div class="graphs"></div><p class="takeaway" aria-live="polite"></p></div>
- <p class="bench-note">At work I replay de-identified conversations locally several times and check the replies and tool calls. A separate model validates replies in production.</p>`
+ <p class="bench-note">At work I replay de-identified conversations locally several times and check the replies and tool calls. A separate model validates replies in production. <a href="#blog/agent-evaluations">Which conversations would I read first? →</a></p>`
  const pair=[...el.querySelectorAll('select')]
  function display(){
   const [a,b]=pair.map(s=>configs[+s.value])
