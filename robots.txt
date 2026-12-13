@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://leonshala.dev/sitemap.xml

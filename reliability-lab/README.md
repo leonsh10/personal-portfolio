@@ -1,13 +1,15 @@
-# Reliability Lab
+# Agent Reliability Lab
 
 What happens if an AI agent has already issued a refund when its reply fails validation? This small, deterministic simulator separates provider attempts, refund execution and response generation. Try [the interactive version](https://leonshala.dev/#ai/playground/duplicate) or run it locally with Node.js 20 or later. No install, API keys or external requests.
+
+[Architecture and assumptions](./ARCHITECTURE.md) · [Retrieval experiment](https://leonshala.dev/#ai/retrieval) · [Compare simulated models](https://leonshala.dev/#ai/models)
 
 ## Run
 
 Copy this directory, enter it and run
 
 ```sh
-node --test engine.test.js
+node --test
 node example.js
 ```
 
@@ -20,6 +22,8 @@ console.table([0, 1, 2].map(retries => batch({ retries, failure: 40 })))
 ```
 
 In a browser, include engine.js as a script and call ReliabilityLab.simulate(). The portfolio interface lives outside this package.
+
+The experiments module exposes retrieve(questionIndex, expand, missing), compare(profileIndex, retries, offline) and evaluate(). Run the tests for examples of each.
 
 ## Parameters
 
@@ -40,7 +44,7 @@ The first trial uses seed 42. The deterministic draw depends on the trial seed, 
 
 - Take A offline and move B first. Compare total delay and model calls.
 - Reject two drafts with five deliveries. Expect one refund, four blocked duplicates and a handoff.
-- With a 40% failure probability, compare zero and one retry on 100 requests starting at seed 42. This sample resolves 91 and 99 requests respectively. P95 rises from 1,440 to 1,990 ms. [Read the analysis](https://leonshala.dev/#blog/retry-budget).
+- With a 40% failure probability, compare zero and one retry on 100 requests starting at seed 42. This sample resolves 91 and 99 requests respectively. P95 rises from 1,440 to 1,990 ms. [Read the analysis](https://leonshala.dev/writing/retry-budget/).
 
 ## Scope
 

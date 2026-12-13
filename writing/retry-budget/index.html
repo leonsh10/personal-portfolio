@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><base href="/"><meta name=viewport content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11121d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314151f'/%3E%3Cpath d='M18 14v34h28' stroke='%23ff69a8' stroke-width='8' fill='none'/%3E%3Ccircle cx='44' cy='20' r='6' fill='%23be9aff'/%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="portfolio.css">
+<title>How long should I let a customer wait for a retry? | Leon Shala</title>
+<meta name="description" content="If an API call fails, I’ll usually give it another try. If I’m the one waiting for a refund on my phone, I have a little less patience.">
+<link rel="canonical" href="https://leonshala.dev/writing/retry-budget/">
+<meta property="og:url" content="https://leonshala.dev/writing/retry-budget/">
+<meta property="og:site_name" content="Leon Shala">
+<meta property="og:title" content="How long should I let a customer wait for a retry? | Leon Shala">
+<meta property="og:description" content="If an API call fails, I’ll usually give it another try. If I’m the one waiting for a refund on my phone, I have a little less patience.">
+<meta property="og:image" content="https://leonshala.dev/previews/writing-retry-budget.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How long should I let a customer wait for a retry? | Leon Shala">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<div id="ambient" aria-hidden="true"><canvas id="waves"></canvas></div><main><div id="shell"><div class="rail"><nav aria-label="Portfolio"></nav><div class="switches"><button id="theme" aria-label="Switch theme"></button><button id="motion" aria-label="Pause background animation"></button></div></div><aside><div class="portrait"><img src="leon-shala.webp" alt="Leon Shala" fetchpriority="high"></div><div><h1>Leon Shala</h1><div id="role">Senior Software Engineer <span>Applied AI</span></div><div class="location"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0M14.4 10a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 1 1 4.8 0"/></svg>Pristina, Kosovo</div></div><div id=social><a href="https://www.linkedin.com/in/leonshala/" aria-label=LinkedIn>in</a><a href="https://github.com/leonsh10" aria-label=GitHub><svg viewBox="0 0 24 24"><path d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.4.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.8 1.4 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.7 8c-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.4 1.3a12 12 0 0 1 6.1 0c2.3-1.6 3.3-1.3 3.3-1.3.7 1.7.3 3 .2 3.3a4.7 4.7 0 0 1 1.2 3.3c0 4.7-2.8 5.7-5.5 6 .5.4.9 1.1.9 2.3v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 0"/></svg></a></div><footer><a download aria-label="Download CV" href="Leon_Shala_CV.pdf"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span><span class="long-label">Download </span>CV</span></a><a href="#contact">Contact me <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer></aside><div class="panel"><div id="progress" aria-hidden="true"></div><section tabindex="-1" aria-label="Portfolio content"><article class="reading"><h2>How long should I let a customer wait for a retry?</h2><img class="cover" src="covers/retry-budget.svg" alt="A pink signal splits into two paths around a series of increasingly wide gaps."><p>If an API call fails, I’ll usually give it another try. If I’m the one waiting for a refund on my phone, I have a little less patience.</p>
+<p>At some point I leave the chat, open my banking app, check my email and come back to ask the same question again. Now the system has two requests to deal with. And as far as I’m concerned, I’ve still asked only one question.</p>
+<p>That’s the part I find missing when we discuss how many retries a service should have. We tend to count attempts inside one request. The person on the other side can start another one whenever they want.</p>
+<h3>A deliberately bad afternoon at a fictional shop</h3>
+<p>I put together a <a href="#ai/playground/intermittent">small simulator</a> so you can change the numbers yourself. A customer wants a $39 refund. The store has two model providers. Either can check whether the return qualifies. A separate tool records the refund, and we check the reply against the receipt.</p>
+<p>For this experiment, I gave each model call a 40% chance of timing out. That’s intentionally high. I wanted enough failures to make the difference visible in a hundred requests. All the numbers here come from the simulator.</p>
+<p>Provider A takes 400 milliseconds. B takes 650. Switching costs another 30. A retry on the same provider comes with a pause of 150 milliseconds, then 300, then 600. Everything runs on a virtual clock, so you don’t have to sit through all of this.</p>
+<p>Here’s what happened when I changed just one setting.</p>
+<div class="numbers"><table><caption>100 simulated requests per policy · seeds 42–141</caption><thead><tr><th>Retries each</th><th>Resolved</th><th>Calls</th><th>P95</th></tr></thead><tbody>
+<tr><td>0</td><td>91</td><td>137</td><td>1.44 s</td></tr>
+<tr class="chosen"><td>1</td><td>99</td><td>152</td><td>1.99 s</td></tr>
+<tr><td>2</td><td>100</td><td>154</td><td>2.01 s</td></tr>
+<tr><td>3</td><td>100</td><td>154</td><td>2.01 s</td></tr>
+</tbody></table></div>
+<p>Zero retries still gives the other provider a chance. P95 is the time by which 95 of the 100 requests had either finished or been handed over. The clock stops at handoff. We don’t know how long the customer then waits for a person.</p>
+<h3>I’d look at the bottom two rows first</h3>
+<p>They look identical. Same number of refunds, same number of calls, same P95. Yet the average time went up from 1,082.7 to 1,094.3 milliseconds.</p>
+<p>How did an extra retry make things slower without adding a single call?</p>
+<p>Think about the request that has already failed three times on A. With two retries allowed, we’re done with A. We spend 30 milliseconds switching and give B a chance. With three retries allowed, we wait another 600 milliseconds and try A once more.</p>
+<p>Both paths can take four calls. The fourth call goes to a different place, and the pauses between calls have changed. For requests 53 and 65, that switch cost 320 extra milliseconds each. Request 76 got 480 milliseconds faster with one fewer call. Request 119 needed an extra call and took a full second longer. Add those four changes together and you get the 1,160 extra milliseconds across the batch.</p>
+<p>There’s a second detail here I’d be careful about. For an independent 40% failure chance on each of two attempts, I’d expect both to fail about 16 times in a hundred. This particular sample had nine. Running it again with the same seeds gives exactly the same nine. Reproducibility makes it easier to debug a difference. It gives me no extra evidence that nine is typical.</p>
+<h3>The easiest assumption to get wrong</h3>
+<p>The simulator gives the next attempt a fresh chance. A real outage can last through the whole conversation. If a provider is offline for ten minutes, waiting another 150 milliseconds is unlikely to change much.</p>
+<p>Try switching to <a href="#ai/playground/outage">Provider outage</a>. Leave A offline and B online. Set the retry limit to zero. The request finishes in 1.44 seconds. Give A three retries and the same refund takes 3.69 seconds. You can account for every bit of the extra 2.25 seconds in the trace.</p>
+<p>Now imagine that most of your customers reach this endpoint around the same time. Each new conversation goes through that calculation again, as if nobody else has learned anything about A. That’s where I’d start asking what evidence we already have about the provider’s health, and how quickly we could notice when it recovers.</p>
+<h3>I’d give the refund its own rules</h3>
+<p>There’s a moment in this flow where I’d put the retry conversation on hold. Has the store already sent the money?</p>
+<p>If the model times out before it chooses a tool, another provider can pick up the conversation. If the refund tool times out after sending the request to the payment provider, we have a different problem. We don’t know whether the money moved.</p>
+<p>In the demo, I can reuse the same key and get back the original receipt. That’s easy to do in one process with a small in-memory ledger. In a real store, two application instances could receive those requests at the same time. One could stop after the payment succeeds and before it saves the receipt.</p>
+<p>I’d want to know how the payment provider treats a repeated key, how long it remembers that key and how we look up the original operation. Until I know the outcome, I’d show the customer that we’re checking it. I wouldn’t ask them to try again.</p>
+<h3>So how many retries?</h3>
+<p>For this little shop, I’d start with one per provider and try moving straight to B when A is known to be down. Then I’d check the cases we handed to a person, including how long those people actually waited.</p>
+<p>The person I’m most interested in is the one who sent a second message before the first reply arrived. Somewhere between those two messages, they decided the system probably wasn’t doing anything useful anymore.</p>
+<p>I’d like to know how much time we had.</p>
+<p><a href="#ai/playground/intermittent">Run the experiment →</a> · <a href="https://github.com/leonsh10/agent-reliability-lab">Inspect the source and tests ↗</a></p></article></section><button class="round" hidden id="up" aria-label="Back to top" title="Back to top"></button></div></div></main>
+<div class="legal">© 2026 Leon Shala. All rights reserved. <a href="#privacy">Privacy policy</a></div>
+<div id="paper"></div>
+<div id="park" hidden><form name="contact" method="POST" action="/" data-netlify="true" netlify-honeypot="website">
+<input type="hidden" name="form-name" value="contact"><label hidden>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<div class="split"><label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
+<label>Your email<input name="email" type="email" autocomplete="email" maxlength="254" required></label></div>
+<label>Subject<input name="topic" maxlength="160" required></label>
+<label>Message<textarea name="message" rows="4" maxlength="5000" required></textarea></label>
+<p class="note">Netlify checks for spam and sends your message to my inbox. <a href="#privacy">Privacy policy</a></p>
+<div class="actions"><button class="cta" type="submit">Send message ↗</button><span id="result" role="status"></span></div></form></div>
+<script src="reliability-lab/engine.js"></script>
+<script src="reliability-lab/experiments.js"></script>
+<script src="lab.js"></script>
+<script src="app.js"></script></html>

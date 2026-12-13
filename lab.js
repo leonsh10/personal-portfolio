@@ -1,5 +1,5 @@
 // The lab runs entirely in the browser. All events and evaluation data are fictional.
-const labViews={architecture:'Architecture',playground:'Playground',evaluations:'Evals',workflow:'My workflow'}
+const labViews={architecture:'Architecture',playground:'Playground',retrieval:'Retrieval',models:'Models',evaluations:'Evals',workflow:'My workflow'}
 let runTimer
 function stopRun(){clearTimeout(runTimer)}
 function renderLab(part,sub){
@@ -9,12 +9,12 @@ function renderLab(part,sub){
   <div class="filters" role="group" aria-label="AI Engineering">${Object.entries(labViews).map(([key,label])=>`<a href="#ai/${key}" ${key===page?'class="active" aria-current="page"':''}>${label}</a>`).join('')}</div>
   <div id="lab-body"></div></div>`
  const el=view.querySelector('#lab-body')
- const renderer={architecture:architectureDemo,playground:playground,evaluations:evaluations,workflow:workflow}
+ const renderer={architecture:architectureDemo,playground:playground,retrieval,models:modelComparison,evaluations:evaluations,workflow:workflow}
  renderer[page](el,sub)
 }
 const stages=[
  ['memory','Memory','What do we already know?','The customer has already shared an order number. I keep that reference and the last tool result in the conversation, even when the model changes.','Try a model outage','outage'],
- ['search','Retrieval','How do we find the right rule?','“Can I get my money back?” might match an article called “Returns”. With HyDE I use a hypothetical answer to search Pinecone. The retrieved policy is what grounds the reply.','Follow a request','success'],
+ ['search','Retrieval','How do we find the right rule?','“Can I get my money back?” might match an article called “Returns”. With HyDE I use a hypothetical answer to search Pinecone. The retrieved policy is what grounds the reply.','Try retrieval','success'],
  ['loop','Agent loop','What should happen next?','The agent checks the order, looks at the result and decides whether it can act. If the order belongs to someone else, it stops and asks a person for help.','See a handoff','handoff'],
  ['tools','Tools','What if the same call runs twice?','I separate looking up an order from changing it. In this demo the refund has a unique key. A retry with that key returns the existing result and leaves the balance alone.','Replay a refund','duplicate'],
  ['fallback','Fallback','What if a model goes offline?','I retry temporary errors with a delay. If the first provider stays unavailable, the next model gets the context and tool results in its own format.','Simulate an outage','outage'],
@@ -38,7 +38,7 @@ function architectureDemo(el,key){
   buttons.forEach((btn,n)=>btn.setAttribute('aria-pressed',n===i))
   el.querySelectorAll('.wires path').forEach((p,n)=>p.classList.toggle('hot',i===n))
   const [,title,question,answer,label,target]=stages[i]
-  el.querySelector('.explain').innerHTML=`<small>0${i+1} / ${title}</small><h3>${question}</h3><p>${answer}</p><a class="more" href="#ai/playground/${target}">${label} →</a>`
+  el.querySelector('.explain').innerHTML=`<small>0${i+1} / ${title}</small><h3>${question}</h3><p>${answer}</p><a class="more" href="${i===1?'#ai/retrieval':'#ai/playground/'+target}">${label} →</a>`
  }
  buttons.forEach((btn,n)=>btn.onclick=()=>choose(n))
  choose(selected)
@@ -50,8 +50,8 @@ const scenarios={
 function playground(el,sub){
  const key=Object.hasOwn(scenarios,sub)?sub:'outage'
  const engine=ReliabilityLab
- const range=(title,name,min,max,step=1,unit='')=>`<label class="slider"><span>${title} <output data-for="${name}"></output></span><input type="range" name="${name}" min="${min}" max="${max}" step="${step}" data-unit="${unit}"></label>`
- el.innerHTML=`<div class="lab-legend"><span>Reliability lab</span><a href="https://github.com/leonsh10/personal-portfolio/tree/main/reliability-lab" target="_blank" rel="noopener">Source & tests ↗</a></div>
+ const range=(title,name,min,max,step=1,unit='')=>`<label class="slider"><span>${title} <output data-for="${name}"></output></span><input type="range" aria-label="${title}" name="${name}" min="${min}" max="${max}" step="${step}" data-unit="${unit}"></label>`
+ el.innerHTML=`<div class="lab-legend"><span>Reliability lab</span><a href="https://github.com/leonsh10/agent-reliability-lab" target="_blank" rel="noopener">Source & tests ↗</a></div>
  <p class="intro">A simulated $39 refund. Change the rules and follow one request or compare 100 trials.</p>
  <div class="lab-desk">
  <div class="controls">
@@ -82,13 +82,15 @@ function playground(el,sub){
  const scenario=one('#scenario'),start=one('#start'),steps=one('#steps'),result=one('#outcome'),count=one('#count')
  let settings, running=false, report
  function paintSummary(ms=0,attempts=0,refunds=0){
-   one('.counters').innerHTML=[['Elapsed',(ms/1000).toFixed(2)+'s'],['Model calls',attempts],['Refunds',refunds]]
+   one('.counters').innerHTML=[['Elapsed',(ms/1000).toFixed(2)+'s'],['Routing calls',attempts],['Refunds',refunds]]
      .map(([title,value])=>`<span>${title}<b>${value}</b></span>`).join('')
  }
  function compare(){
    const base=engine.batch({...settings,retries:0}), trial=engine.batch(settings)
    report={scenario:scenario.value,simulation:true,settings,base,trial,example:engine.simulate(settings)}
-   const rows=[['Resolved','resolved'],['Handoffs','handoffs'],['Model calls','attempts'],['P95 time','p95'],['Duplicates blocked','duplicates']]
+   const source=Experiments.retrieve(0).source
+   if(settings.authorized)report.example.events.splice(1,0,{at:60,cost:0,stage:'Policy retrieved',detail:source.title+' · '+source.text,tone:'done'})
+   const rows=[['Resolved','resolved'],['Handoffs','handoffs'],['Routing calls','attempts'],['P95 time','p95'],['Duplicates blocked','duplicates']]
    one('.totals').innerHTML=`<table><thead><tr><th>Metric</th><th>No retries</th><th>Current</th></tr></thead>
      <tbody>${rows.map(([label,k])=>`<tr><th>${label}</th><td>${base[k]}${k==='p95'?' ms':''}</td><td>${trial[k]}${k==='p95'?' ms':''}</td></tr>`).join('')}</tbody></table>`
  }
@@ -131,6 +133,7 @@ function playground(el,sub){
  }
  scenario.onchange=()=>{
    history.replaceState(null,'','#ai/playground/'+scenario.value)
+   lastRoute=location.hash
    preset()
  }
  el.querySelectorAll('[data-provider]').forEach(btn=>btn.onclick=()=>{
@@ -154,18 +157,19 @@ function playground(el,sub){
    const immediate=running||paused||reduce.matches
    reset()
    const run=report.example
+   const trace=run.events
    running=true
    one('.route-box').remove()
    start.textContent='Show result'
    let i=0,calls=0,refunds=0
    function advance(){
-     const event=run.events[i++]
+     const event=trace[i++]
      if(event.stage.startsWith('Provider '))calls++
      if(event.stage==='Refund issued')refunds++
      paintSummary(event.at,calls,refunds)
      steps.insertAdjacentHTML('beforeend',`<li class="${event.tone}"><b>${event.stage}</b><time>+${event.cost} ms</time><span>${event.detail}</span></li>`)
-     count.textContent=i+' / '+run.events.length
-     if(i===run.events.length){
+     count.textContent=i+' / '+trace.length
+     if(i===trace.length){
        running=false
        count.textContent='Complete'
        start.textContent='Replay'
@@ -204,6 +208,7 @@ function evaluations(el){
  })
  pair.forEach(x=>x.dataset.prev=x.value)
  display()
+ pairedReview(el)
 }
 const workflowSteps=[
  ['Specify','What should stay true?','I start with a failure case. A customer clicks twice after a timeout. The second request must return the first result. I put that constraint and the project conventions into the agent’s instructions.','Specification · AGENTS.md'],
@@ -225,4 +230,65 @@ function workflow(el){
  }
  nodes.forEach((btn,i)=>btn.onclick=()=>choose(i))
  choose(0)
+}
+function retrieval(el) {
+ const api=Experiments
+ el.innerHTML=`<div class="lab-legend"><span>Retrieval lab</span><a href="https://github.com/leonsh10/agent-reliability-lab/blob/main/experiments.js">Source ↗</a></div>
+ <p class="intro">What if the customer and the policy use different words?</p>
+ <div class="bench search-demo">
+ <label>Customer question<select>${api.questions.map(([q],i)=>'<option value="'+i+'">'+q+'</option>').join('')}</select></label>
+ <div class="switch-row"><label><input type="checkbox" checked> Expand with HyDE</label><label><input type="checkbox"> Hide the relevant policy</label></div>
+ <div class="answer" aria-live="polite"></div></div>
+ <p class="bench-note">This small demo uses word overlap and a written example for HyDE. In a real retrieval pipeline, a model generates a hypothetical document and we search with its embedding. I use the retrieved source to check the answer.</p>`
+ const select=el.querySelector('select'),[expand,missing]=el.querySelectorAll('input')
+ function showMatches(){
+  const {hypothesis,ranked,source}=api.retrieve(+select.value,expand.checked,missing.checked)
+  el.querySelector('.answer').innerHTML=`
+   <div class="signal"><small>${expand.checked?'Hypothetical answer · used for search only':'Direct search'}</small>
+    <p>${expand.checked?hypothesis:'Search using just the customer’s words.'}</p></div>
+   <div class="rank"><small>Cosine similarity · minimum 0.35</small>${ranked.map(d=>`<div><b>${d.title}</b><span><i style="width:${100*d.score}%"></i></span><strong>${d.score.toFixed(2)}</strong></div>`).join('')}</div>
+   <div class="signal"><small>${source?'Source · '+source.title:'Ask a person'}</small>
+    <p>${source?source.text:'No policy clears the threshold. I’d stop here before making a promise to the customer.'}</p>
+    ${source?'<span>Shared words · '+source.shared.join(', ')+'</span>':''}</div>`
+ }
+ el.onchange=showMatches
+ showMatches()
+}
+function modelComparison(el){
+ const api=Experiments
+ el.innerHTML=`<p class="intro">Which model would you use for 100 requests? These fictional profiles have different prices, response times and timeout rates.</p>
+ <div class="bench models"><div class="switch-row"><label>Retries per provider <select><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label><label><input type="checkbox"> Primary offline</label></div>
+ <div class="model-results" aria-live="polite"></div></div>
+ <p class="bench-note">Each profile sees the same 100 seeds. Price covers routing attempts, including timeouts. P95 is the time by which 95 of the 100 runs finished or went to a person. <a href="#ai/playground/intermittent">Inspect a single trace →</a></p>`
+ const limit=el.querySelector('select'),offline=el.querySelector('input')
+ function render(){
+  const rows=api.profiles.map((item,i)=>api.compare(i,+limit.value,offline.checked))
+  const best=Math.max(...rows.map(r=>r.resolved)), candidates=rows.filter(r=>r.resolved===best).sort((a,b)=>a.dollars-b.dollars)
+  const pick=candidates[0]
+  el.querySelector('.model-results').innerHTML=`
+   <div class="model-grid">${rows.map((r,i)=>`<div class="${pick===r?'winner':''}"><h3>${r.name}</h3>
+   <p>$${(api.profiles[i].price/1000).toFixed(3)} per call · ${api.profiles[i].failure}% timeouts</p>
+   <strong>${r.resolved}<small>/100</small></strong> resolved
+   <dl>${[['P95',r.p95+' ms'],['Attempts',r.attempts],['Total cost','$'+r.dollars.toFixed(3)]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')}</dl></div>`).join('')}</div>
+   <p class="takeaway">${candidates.length===1?pick.name+' resolved the most requests.':pick.name+' was the cheapest of the profiles tied for most resolutions.'} ${pick.handoffs===0?'It needed no handoffs.':pick.handoffs+' of its requests went to a person.'}</p>`
+ }
+ el.onchange=render
+ render()
+}
+function pairedReview(el){
+ const data=Experiments.evaluate()
+ const keys=['lost','gained','kept','failed'], labels=['Regressions','New passes','Still passing','Still failing']
+ el.insertAdjacentHTML('beforeend',`<div class="bench cases"><h3>What changed behind the score?</h3>
+ <p>In this separate example the pass rate went from 84% to 88%. Pick a group to inspect the same 100 cases before and after.</p>
+ <div class="choice">${keys.map((k,i)=>'<button>'+labels[i]+' · '+data[k].length+'</button>').join('')}</div>
+ <div class="case-map"><div class="pixels" aria-hidden="true"></div><div class="case-summary" aria-live="polite"></div></div></div>`)
+ const buttons=[...el.querySelectorAll('.choice button')]
+ function inspect(i){
+  const list=data[keys[i]], ids=new Set(list.map(r=>r.id))
+  buttons.forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j))
+  el.querySelector('.pixels').innerHTML=Array.from({length:100},(_,j)=>'<i class="'+(ids.has(j+1)?'lit':'')+'"></i>').join('')
+  el.querySelector('.case-summary').innerHTML='<small>'+labels[i]+'</small><h3>'+list.length+' cases</h3><p>'+['Passed before, failed after. These are the ones I’d open first.','Failed before, passed after. Check that the fix holds on repeat runs.','Passed both times. Spot-check a few to see what your grader missed.','Failed both times. I’d check whether the agent had the right tools.'][i]+'</p><span>'+[...new Set(list.map(r=>r.label))].map(k=>k+' · '+list.filter(r=>r.label===k).length).join(' &nbsp; ')+'</span>'
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>inspect(i))
+ inspect(0)
 }

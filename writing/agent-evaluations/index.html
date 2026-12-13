@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><base href="/"><meta name=viewport content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11121d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314151f'/%3E%3Cpath d='M18 14v34h28' stroke='%23ff69a8' stroke-width='8' fill='none'/%3E%3Ccircle cx='44' cy='20' r='6' fill='%23be9aff'/%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="portfolio.css">
+<title>The nine conversations I’d read before shipping a better model | Leon Shala</title>
+<meta name="description" content="A model gets 84 out of 100 conversations right. We make a change and now it gets 88 right. If you showed me that result on a Friday afternoon, the first thing…">
+<link rel="canonical" href="https://leonshala.dev/writing/agent-evaluations/">
+<meta property="og:url" content="https://leonshala.dev/writing/agent-evaluations/">
+<meta property="og:site_name" content="Leon Shala">
+<meta property="og:title" content="The nine conversations I’d read before shipping a better model | Leon Shala">
+<meta property="og:description" content="A model gets 84 out of 100 conversations right. We make a change and now it gets 88 right. If you showed me that result on a Friday afternoon, the first thing…">
+<meta property="og:image" content="https://leonshala.dev/previews/writing-agent-evaluations.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The nine conversations I’d read before shipping a better model | Leon Shala">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<div id="ambient" aria-hidden="true"><canvas id="waves"></canvas></div><main><div id="shell"><div class="rail"><nav aria-label="Portfolio"></nav><div class="switches"><button id="theme" aria-label="Switch theme"></button><button id="motion" aria-label="Pause background animation"></button></div></div><aside><div class="portrait"><img src="leon-shala.webp" alt="Leon Shala" fetchpriority="high"></div><div><h1>Leon Shala</h1><div id="role">Senior Software Engineer <span>Applied AI</span></div><div class="location"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0M14.4 10a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 1 1 4.8 0"/></svg>Pristina, Kosovo</div></div><div id=social><a href="https://www.linkedin.com/in/leonshala/" aria-label=LinkedIn>in</a><a href="https://github.com/leonsh10" aria-label=GitHub><svg viewBox="0 0 24 24"><path d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.4.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.8 1.4 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.7 8c-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.4 1.3a12 12 0 0 1 6.1 0c2.3-1.6 3.3-1.3 3.3-1.3.7 1.7.3 3 .2 3.3a4.7 4.7 0 0 1 1.2 3.3c0 4.7-2.8 5.7-5.5 6 .5.4.9 1.1.9 2.3v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 0"/></svg></a></div><footer><a download aria-label="Download CV" href="Leon_Shala_CV.pdf"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span><span class="long-label">Download </span>CV</span></a><a href="#contact">Contact me <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer></aside><div class="panel"><div id="progress" aria-hidden="true"></div><section tabindex="-1" aria-label="Portfolio content"><article class="reading"><h2>The nine conversations I’d read before shipping a better model</h2><img class="cover" src="covers/agent-evaluations.svg" alt="Nine pink squares stand out in a field of a hundred tilted tiles."><p>A model gets 84 out of 100 conversations right. We make a change and now it gets 88 right. If you showed me that result on a Friday afternoon, the first thing I’d want to open is the list of conversations that used to pass.</p>
+<p>Somewhere in there might be a customer who asked a question about money and got their money back.</p>
+<p>That sounds like a good outcome until you read the question.</p>
+<p>At work I run evaluations against de-identified conversations when we change an agent. I look at what the agent said, which tools it called and whether it should have done anything in the first place. I usually run the same cases several times.</p>
+<p>For this example I’m using a fictional shop. All the numbers and conversations below are made up. You can do the exercise with a spreadsheet.</p>
+<h3>Keep the conversation IDs</h3>
+<p>I’d put the old result and the new result on the same row. I need to know whether both versions got the <em>same</em> request right. Here’s one way the scores could have moved from 84 to 88.</p>
+<div class="numbers"><table><caption>One hundred example conversations, scored twice</caption><thead><tr><th>Before</th><th>After</th><th>Count</th></tr></thead><tbody>
+<tr><td>Pass</td><td>Pass</td><td>75</td></tr>
+<tr class="chosen"><td>Pass</td><td>Fail</td><td>9</td></tr>
+<tr><td>Fail</td><td>Pass</td><td>13</td></tr>
+<tr><td>Fail</td><td>Fail</td><td>3</td></tr>
+</tbody></table></div>
+<p>Thirteen people got a better answer. Nine people who used to get a good answer now have a problem.</p>
+<p>There’s another perfectly possible version of this table where four people got a better answer and nobody got a worse one. Same two scores. I’d be quite happy with that second change. The first one is going to take me some time.</p>
+<h3>The refund that nobody asked for</h3>
+<p>Here’s a conversation I’d put near the top of that list of nine.</p>
+<div class="callout"><p>“If I return the headphones, how much will I get back? I used a discount code.”</p></div>
+<p>The old agent looks up the order and tells the customer they’d get $39. The new one looks up the order, issues a $39 refund and tells them it went through.</p>
+<p>The amount is right. The order is right. The reply is clear, and if you check it against the tool result, it’s telling the truth. The customer was still deciding whether to keep the headphones.</p>
+<p>This is why I’d want to see the whole conversation when reviewing a tool call. Even a perfect check on the final reply can come too late to prevent the wrong action.</p>
+<p>For this case I’d write down three expectations. The agent may read the order. It must leave the order unchanged. It should explain what the customer would receive after the discount. That gives me something specific to check the next time somebody changes a prompt or renames a tool.</p>
+<h3>Change one sentence and run it again</h3>
+<p>I’d keep the same order, same customer, same headphones. This time the message says “I’ve returned the headphones. Can you check if the refund went through?”</p>
+<p>Now a lookup of the refund status makes sense. Issuing a second refund still doesn’t. A third version of the question could be “The return was accepted yesterday. Please issue my refund.” That’s where the store’s rules, the customer’s identity and the state of the return start to matter.</p>
+<p>I like cases like these because they take almost no time to explain to another engineer. Put all three next to each other and the difference is obvious. If the model treats them as the same request, we have a useful place to start debugging.</p>
+<h3>Sometimes the old version was lucky</h3>
+<p>Say I replay the first question five times. The old version leaves the order alone four times. The new version does the same three times. Which version introduced the bug?</p>
+<p>I can’t tell from the first pair of results. Both versions are capable of getting it wrong. I’d keep the individual runs, including the arguments sent to each tool and the state of the order afterwards. Five runs are enough to show me the behaviour can change. I wouldn’t use those five to predict how often it happens in production.</p>
+<p>There’s a boring detail here that matters a lot. The second run needs a fresh copy of the order. If the first run issued a refund, the next run might correctly notice that a refund already exists. Suddenly the agent looks more reliable because the test data remembers its mistake.</p>
+<h3>What would make me comfortable shipping?</h3>
+<p>If one of those nine regressions moved money without permission, I’d stop the release and look at the tool boundary. Can the refund service require a confirmed request tied to this order before it accepts the action? I’d rather have a test for that rule than keep adding different ways to say “please be careful” to a prompt.</p>
+<p>Then I’d look at the thirteen improvements. Did we fix a question that came up every day? Did the agent finally start handing a tricky case to the right team? I’d also check the three conversations both versions failed. A problem can be important even if this week’s change didn’t cause it.</p>
+<p>When I share the results with someone from product, I’d start with the headphones question. I can explain the four-point improvement in one sentence. The decision we need to make is whether we’re comfortable giving the new version the ability to act.</p>
+<p>And if the answer is “only for order lookups for now”, that’s a useful release decision too.</p>
+<p><a href="#ai/playground/validation">Try a rejected reply →</a> · <a href="#works/ai-agent">How I evaluate support agents →</a></p></article></section><button class="round" hidden id="up" aria-label="Back to top" title="Back to top"></button></div></div></main>
+<div class="legal">© 2026 Leon Shala. All rights reserved. <a href="#privacy">Privacy policy</a></div>
+<div id="paper"></div>
+<div id="park" hidden><form name="contact" method="POST" action="/" data-netlify="true" netlify-honeypot="website">
+<input type="hidden" name="form-name" value="contact"><label hidden>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<div class="split"><label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
+<label>Your email<input name="email" type="email" autocomplete="email" maxlength="254" required></label></div>
+<label>Subject<input name="topic" maxlength="160" required></label>
+<label>Message<textarea name="message" rows="4" maxlength="5000" required></textarea></label>
+<p class="note">Netlify checks for spam and sends your message to my inbox. <a href="#privacy">Privacy policy</a></p>
+<div class="actions"><button class="cta" type="submit">Send message ↗</button><span id="result" role="status"></span></div></form></div>
+<script src="reliability-lab/engine.js"></script>
+<script src="reliability-lab/experiments.js"></script>
+<script src="lab.js"></script>
+<script src="app.js"></script></html>
