@@ -4,6 +4,14 @@
 
 This is my portfolio, with five project write-ups and nine essays about software engineering. I keep the site static and use a small amount of browser state for navigation, filters and reading position.
 
+[![Desktop homepage showing the introduction, navigation and link to the reliability lab](./previews/portfolio-home.jpg)](https://leonshala.dev/)
+
+## Explore the lab
+
+[Send a duplicate request](https://leonshala.dev/#ai/playground/duplicate) to see what happens when two calls share the same refund key. The trace shows which policy the agent retrieved, which tool ran and how the final reply was checked.
+
+![The simulated request completes with a single refund after a duplicate is blocked](./previews/refund-trace.jpg)
+
 ## Local preview
 
 Serve the repository root with a static HTTP server, for example `python -m http.server 8080 --bind 127.0.0.1`, then visit `http://127.0.0.1:8080/`. The contact form uses Netlify Forms on the deployed site.
