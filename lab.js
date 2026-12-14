@@ -191,7 +191,8 @@ function evaluations(el){
  <div class="bench">
  <div class="compare">${['Reference','Compare with'].map((name,i)=>`<label>${name}<select>${configs.map(([label],j)=>`<option value="${j}" ${i===j?'selected':''}>${label}</option>`).join('')}</select></label>`).join('')}</div>
  <div class="graphs"></div><p class="takeaway" aria-live="polite"></p></div>
- <p class="bench-note">At work I replay de-identified conversations locally several times and check the replies and tool calls. A separate model validates replies in production. <a href="#blog/agent-evaluations">Which conversations would I read first? →</a></p>`
+ <p class="bench-note">At work I replay de-identified conversations locally several times and check the replies and tool calls. A separate model validates replies in production. <a href="#blog/agent-evaluations">Which conversations would I read first? →</a></p>
+ <p class="bench-note">For a closer look at individual tool calls, <a href="#works/tracebench">try Tracebench →</a></p>`
  const pair=[...el.querySelectorAll('select')]
  function display(){
   const [a,b]=pair.map(s=>configs[+s.value])

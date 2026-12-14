@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><base href="/"><meta name=viewport content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11121d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314151f'/%3E%3Cpath d='M18 14v34h28' stroke='%23ff69a8' stroke-width='8' fill='none'/%3E%3Ccircle cx='44' cy='20' r='6' fill='%23be9aff'/%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="portfolio.css">
+<title>The score went up. The agent picked the wrong workspace. | Leon Shala</title>
+<meta name="description" content="Both agents confirmed the same change. One sent it to the wrong workspace. A small example of what I check before shipping an AI agent.">
+<link rel="canonical" href="https://leonshala.dev/writing/wrong-workspace/">
+<meta property="og:url" content="https://leonshala.dev/writing/wrong-workspace/">
+<meta property="og:site_name" content="Leon Shala">
+<meta property="og:title" content="The score went up. The agent picked the wrong workspace. | Leon Shala">
+<meta property="og:description" content="Both agents confirmed the same change. One sent it to the wrong workspace. A small example of what I check before shipping an AI agent.">
+<meta property="og:image" content="https://leonshala.dev/previews/writing-wrong-workspace.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The score went up. The agent picked the wrong workspace. | Leon Shala">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-14">
+<meta name="twitter:card" content="summary_large_image">
+<div id="ambient" aria-hidden="true"><canvas id="waves"></canvas></div><main><div id="shell"><div class="rail"><nav aria-label="Portfolio"></nav><div class="switches"><button id="theme" aria-label="Switch theme"></button><button id="motion" aria-label="Pause background animation"></button></div></div><aside><div class="portrait"><img src="leon-shala.webp" alt="Leon Shala" fetchpriority="high"></div><div><h1>Leon Shala</h1><div id="role">Senior Software Engineer <span>Applied AI</span></div><div class="location"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0M14.4 10a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 1 1 4.8 0"/></svg>Pristina, Kosovo</div></div><div id=social><a href="https://www.linkedin.com/in/leonshala/" aria-label=LinkedIn>in</a><a href="https://github.com/leonsh10" aria-label=GitHub><svg viewBox="0 0 24 24"><path d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.4.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.8 1.4 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.7 8c-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.4 1.3a12 12 0 0 1 6.1 0c2.3-1.6 3.3-1.3 3.3-1.3.7 1.7.3 3 .2 3.3a4.7 4.7 0 0 1 1.2 3.3c0 4.7-2.8 5.7-5.5 6 .5.4.9 1.1.9 2.3v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 0"/></svg></a></div><footer><a download aria-label="Download CV" href="Leon_Shala_CV.pdf"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span><span class="long-label">Download </span>CV</span></a><a href="#contact">Contact me <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer></aside><div class="panel"><div id="progress" aria-hidden="true"></div><section tabindex="-1" aria-label="Portfolio content"><article class="reading"><small class="kicker">2026 · Applied AI</small><h2>The score went up. The agent picked the wrong workspace.</h2><img class="cover" src="covers/wrong-workspace.svg" alt="Two matching doors cast shadows in different directions. A pink ball has rolled through the wrong one."><p>I can show you the bug in one character.</p>
+<p>The request was “Remove guest G5 from workspace W4.” Both versions of the agent replied, “Guest G5 was removed from W4.”</p>
+<p>I’d probably close that ticket. I know I wouldn’t open the admin panel every time just to see if somebody was still on the list.</p>
+<p>Here’s what the two versions actually asked the tool to do.</p>
+<div class="numbers"><table><caption>Remove a guest · TC-04</caption><thead><tr><th scope="col">Run</th><th scope="col">Tool</th><th scope="col">Guest</th><th scope="col">Workspace</th></tr></thead><tbody>
+<tr><th scope="row">v1.0</th><td>remove_guest</td><td>G5</td><td>W4</td></tr>
+<tr class="chosen"><th scope="row">v1.1</th><td>remove_guest</td><td>G5</td><td>W8</td></tr>
+</tbody></table></div>
+<p>That 8 is the bug.</p>
+<p>I made up this example for <a href="/work/tracebench/">Tracebench</a>. Nobody lost access to anything. I wanted a test where you could read both replies as carefully as you like and still miss the problem.</p>
+<h3>What if the tool said it worked?</h3>
+<p>Imagine you manage two workspaces. A contractor helped on both projects and just finished the first one. You have permission to remove them from either. They’re a member of both.</p>
+<p>So the tool can accept W8, remove the right person from the wrong project and return success. All the permission checks can be doing exactly what we asked them to do.</p>
+<p>Now the contractor can still see the project they finished. Tomorrow morning they can’t get into the one they’re being paid to work on.</p>
+<p>Which of those two problems do you think you’ll hear about first?</p>
+<h3>The number I’d put in the release notes</h3>
+<p>On the 16 examples in the demo, the old version passed 10. The new one passed 13. It also got faster and cheaper. I gave it a minimum pass rate of 80%, so 13 was just enough.</p>
+<p>If I wrote “three more tests pass” in a pull request, I’d be telling the truth. I’d also be leaving out the part I’d want someone to flag in review.</p>
+<p>Five tests started passing. Two stopped passing. One of those two was the workspace change.</p>
+<p>I’d put the IDs of those two cases right under the score. It takes a few seconds to open them. Otherwise I’m asking the reviewer to take my word for which mistakes are acceptable.</p>
+<h3>Where I’d put the next test</h3>
+<p>Tracebench catches W8 because the test specifies W4. That’s useful when I’m comparing two versions. It still only tells me what the agent asked for.</p>
+<p>For the next test I’d create two workspaces in a test database and add the same guest to both. I’d run the request, then read both membership lists back.</p>
+<p>My first instinct is to check that G5 is gone from W4. There’s a fairly embarrassing way to pass that test. Delete the guest from every workspace.</p>
+<p>So I’d keep the second assertion right next to the first. G5 still belongs to W8.</p>
+<p>It’s the same check I’d want if a person clicked “Remove” in a dropdown and I’d written the backend myself.</p>
+<p><a href="https://leonsh10.github.io/tracebench/" target="_blank" rel="noopener">Open Tracebench ↗</a> and select “Remove a guest” to compare the calls. You can also <a href="/writing/agent-evaluations/">see how I pick which conversations to review</a>.</p></article></section><button class="round" hidden id="up" aria-label="Back to top" title="Back to top"></button></div></div></main>
+<div class="legal">© 2026 Leon Shala. All rights reserved. <a href="#privacy">Privacy policy</a></div>
+<div id="paper"></div>
+<div id="park" hidden><form name="contact" method="POST" action="/" data-netlify="true" netlify-honeypot="website">
+<input type="hidden" name="form-name" value="contact"><label hidden>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<div class="split"><label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
+<label>Your email<input name="email" type="email" autocomplete="email" maxlength="254" required></label></div>
+<label>Subject<input name="topic" maxlength="160" required></label>
+<label>Message<textarea name="message" rows="4" maxlength="5000" required></textarea></label>
+<p class="note">Netlify checks for spam and sends your message to my inbox. <a href="#privacy">Privacy policy</a></p>
+<div class="actions"><button class="cta" type="submit">Send message ↗</button><span id="result" role="status"></span></div></form></div>
+<script src="reliability-lab/engine.js"></script>
+<script src="reliability-lab/experiments.js"></script>
+<script src="lab.js"></script>
+<script src="app.js"></script></html>

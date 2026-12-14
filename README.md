@@ -2,9 +2,13 @@
 
 [Visit the site](https://leonshala.dev/) · [Career timeline](https://leonshala.dev/#resume/4) · [Engineering decisions](https://leonshala.dev/#works/decisions) · [Interactive lab](https://leonshala.dev/#ai)
 
-This is my portfolio, with five project write-ups and nine essays about software engineering. I keep the site static and use a small amount of browser state for navigation, filters and reading position.
+This is my portfolio, with six project write-ups and ten essays about software engineering. I keep the site static and use a small amount of browser state for navigation, filters and reading position.
 
 [![Desktop homepage showing the introduction, navigation and link to the reliability lab](./previews/portfolio-home.jpg)](https://leonshala.dev/)
+
+## Tracebench
+
+[Compare agent runs](https://leonsh10.github.io/tracebench/) or [inspect the source](https://github.com/leonsh10/tracebench). The [project page](https://leonshala.dev/work/tracebench/) walks through the dashboard. I wrote about [the workspace regression](https://leonshala.dev/writing/wrong-workspace/) in the demo.
 
 ## Explore the lab
 
