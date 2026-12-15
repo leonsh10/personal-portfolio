@@ -368,7 +368,7 @@ function restorePlace(tab,slug,hash){
 }
 const about=`<div class="hero"><div class="hello">Hi, I’m Leon.</div>
 <h2>I build software <mark>people rely on.</mark></h2>
-<p>I’ve been the first engineer on a product, led a team of four and shipped apps for web and mobile. These days I spend a lot of time figuring out when an AI agent should act and when it should ask for help.</p>
+<p>I’ve spent over five years building web and mobile apps. I’ve led teams and made technical decisions while staying hands-on, from designing APIs to writing checkout code. Today I build AI agents that take routine work off people’s hands.</p>
 <div class="actions"><a class="cta" href="#works">Explore my work <span aria-hidden="true">→</span></a><a href="#home/services" class="secondary">What I do <span aria-hidden="true">↗</span></a></div>
 <a href="#ai/playground/outage" class="studio-link"><span class="orbit-mini">${loopArt()}</span><span><small>AI Engineering</small>Try the reliability lab</span><span aria-hidden="true">↗</span></a></div>`
 // A bundle of continuous paths forms the loop illustration. Only the light trails animate.
