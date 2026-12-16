@@ -2,32 +2,40 @@ document.querySelector('#social svg')?.setAttribute('aria-hidden','true')
 
 const jobs=[
   [
-    "2026 – Present",
+    "Jan 2026 – Present",
     "Aios Medical",
     "Software Engineer · Applied AI",
     "I build and evaluate an AI agent for patient support. Our team supports thousands of patients a day. For more than 90% of those who write in, the agent handles the whole conversation. I also work on ClinicOS, from the dashboard to the APIs and jobs behind it.",
-    "RAG|HyDE|Pinecone|Langfuse|Next.js|NestJS|GraphQL"
+    "RAG|HyDE|Pinecone|Langfuse|Next.js|NestJS|GraphQL",
+    "Remote",
+    "ai-agent"
   ],
   [
-    "2024 – 2026",
+    "Oct 2024 – Jan 2026",
     "Dardania Chamber of E-Health",
     "Technical Lead",
     "I was the first engineer on a platform that helps families find caregivers. I worked with the founders on what to build, helped grow our team to four and led development until the platform was ready for production.",
-    "System design|Mentoring|Azure|CI/CD"
+    "System design|Mentoring|Azure|CI/CD",
+    "Pristina, Kosovo",
+    "dp-platform"
   ],
   [
-    "2023 – 2024",
-    "Stree LLC",
-    "Software Engineer",
-    "I built features across PlaySharper’s Vue.js frontend and Python backend. We helped fantasy football players make decisions about their lineups.",
-    "Vue.js|Python|FastAPI"
-  ],
-  [
-    "2021 – 2024",
+    "Aug 2021 – Oct 2024",
     "Gjirafa Inc.",
     "JavaScript Engineer",
     "I led the technical work on GjirafaMall’s first mobile app. Five of us took it from an empty repository to both app stores within six months. I also worked on the GjirafaMall and Gjirafa50 stores and the Codex CMS dashboard.",
-    "React Native|Expo|JavaScript|Design systems"
+    "React Native|Expo|JavaScript|Design systems",
+    "Pristina, Kosovo",
+    "gjirafamall"
+  ],
+  [
+    "Mar 2023 – Apr 2024",
+    "Stree LLC",
+    "Software Engineer",
+    "I built Vue.js components and the FastAPI endpoints behind them for PlaySharper. I also helped bring live scores into the app so fantasy football managers could follow matches as they happened.",
+    "Vue.js|Python|FastAPI",
+    "Remote",
+    "play-sharper"
   ],
   [
     "Education",
@@ -92,7 +100,7 @@ const work=[
   },
   {
     "title": "PlaySharper",
-    "body": "<p>Is my midfielder likely to start this weekend? PlaySharper puts predicted lineups, player stats and news together so fantasy football players can make that call.</p><p>I joined the existing engineering team and built features across the Vue.js frontend and the Python API built with FastAPI.</p>",
+    "body": "<p>Is my midfielder likely to start this weekend? PlaySharper puts predicted lineups, player stats and news together so fantasy football players can make that call.</p><p>I built features end to end, from the Vue.js components people used to view and edit data to the Python endpoints that handled those changes in FastAPI.</p><p>Before kickoff, the question is who’s likely to play. Once the match starts, it’s how the team is doing. I helped implement live scores so managers could follow the match in PlaySharper.</p>",
     "slug": "play-sharper",
     "meta": "Web · Fantasy football",
     "filters": [
@@ -416,10 +424,9 @@ const tech=[
 ]
 function resumePage(i){
  const names=['Work history','Education','Skills','How I work','Timeline']
- const paths=['ai-agent','dp-platform','play-sharper','gjirafamall']
  const j=i
  const content=[
- jobs.slice(0,4).map(([d,t,r,p,s],k)=>`<details ${k===0?'open':''}><summary><div><small>${d} · ${k%2?'Pristina, Kosovo':'Remote'}</small><strong>${t}</strong><span class="jobRole">${r}</span></div></summary><p>${p}</p>${tags(s)}<a class="case-link more" href="#works/${paths[k]}">${k===2?'See PlaySharper':'Read the case study'} →</a></details>`).join(''),
+ jobs.slice(0,4).map(([d,t,r,p,s,location,slug],k)=>`<details ${k===0?'open':''}><summary><div><small>${d} · ${location}</small><strong>${t}</strong><span class="jobRole">${r}</span></div></summary><p>${p}</p>${tags(s)}<a class="case-link more" href="#works/${slug}">${slug==='play-sharper'?'See PlaySharper':'Read the case study'} →</a></details>`).join(''),
  items([['Bachelor of Science in Computer Science','<a class="accent" href="https://www.ubt-uni.net/">UBT College ↗</a> · Pristina, Kosovo · 2019 – 2023']]),
  '<div class="split">'+tech.map(([k,v])=>'<div class="item"><h3>'+k+'</h3>'+tags(v)+'</div>').join('')+'</div>',
  items([['Before writing code','I work with the people asking for a feature to understand what takes up their time. Sometimes the best change is removing a step.'],
@@ -430,13 +437,16 @@ function resumePage(i){
 }
 
 const milestones=[
- ['2021','E-commerce at Gjirafa','I worked on online stores and helped take GjirafaMall’s first mobile app from an empty repository to iOS and Android.','gjirafamall','GjirafaMall'],
- ['2023','Across the stack','At PlaySharper I worked on a fantasy football product, moving between Vue.js on the frontend and FastAPI on the backend.','play-sharper','PlaySharper'],
- ['2024','First engineer to team lead','I started with an empty repository. As we grew to four engineers, I had to make it easier for someone else to own a feature.','dp-platform','Caregiver platform'],
- ['2026','Applied AI in production','When an agent can issue a refund, a timeout becomes a product decision. I work on how we recover and what we check before we reply.','ai-agent','Patient support']
+ ['E-commerce at Gjirafa','I worked on online stores and helped take GjirafaMall’s first mobile app from an empty repository to iOS and Android.','gjirafamall','GjirafaMall'],
+ ['Across the stack','I built features across Vue.js and FastAPI at PlaySharper and helped add live scores for fantasy football managers.','play-sharper','PlaySharper'],
+ ['First engineer to team lead','I started with an empty repository. As we grew to four engineers, I had to make it easier for someone else to own a feature.','dp-platform','Caregiver platform'],
+ ['Applied AI in production','When an agent can issue a refund, a timeout becomes a product decision. I work on how we recover and what we check before we reply.','ai-agent','Patient support']
 ]
 function career(){
- return '<div class="career">'+milestones.map(([year,title,copy,slug,link])=>`<a href="#works/${slug}"><time>${year}</time><div><h3>${title}</h3><p>${copy}</p><span>${link} ↗</span></div></a>`).join('')+'</div>'
+ return '<div class="career">'+milestones.map(([title,copy,slug,link])=>{
+  const [period]=jobs.find(job=>job[6]===slug)
+  return `<a href="#works/${slug}"><div><small>${period}</small><h3>${title}</h3><p>${copy}</p><span>${link} ↗</span></div></a>`
+ }).join('')+'</div>'
 }
 const decisions=[
  ['GjirafaMall','Build the components or adopt a library?','gjirafamall',
