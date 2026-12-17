@@ -433,12 +433,39 @@ nav a:hover svg{transform:translateY(-1px)}
 .light .hero h2 mark{background-image:var(--accent);background-clip:text;color:transparent}
 .hero .actions span{font:20px/1 var(--sans)}
 .hero .actions{flex-wrap:nowrap}
-.studio-link{display:flex;align-items:center;border-top:1px solid var(--rule);padding-top:clamp(12px,2.6svh,24px);gap:17px;width:100%;margin-top:4px;font-size:16px;font-weight:580}
-.studio-link small,.lab small,.stack figcaption{display:block;text-transform:uppercase;font:600 11px/1.5 var(--mono);letter-spacing:1.2px;color:var(--violet)}
-.studio-link small{margin-bottom:3px}
-.studio-link>span:last-child{margin-left:auto;border:1px solid var(--rule);border-radius:50%;width:37px;height:37px;display:grid;place-items:center;color:var(--pink);font-size:18px}
-.studio-link:hover>span:last-child{border-color:var(--pink)}
-.orbit-mini{width:69px;flex:none}
+
+.lab small,.stack figcaption{display:block;text-transform:uppercase;font:600 11px/1.5 var(--mono);letter-spacing:1.2px;color:var(--violet)}
+
+
+
+
+.demo-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);padding-top:clamp(12px,2.4svh,23px);container-type:inline-size}
+.studio-link{display:flex;align-items:center;gap:12px;min-height:48px;line-height:1.32;font-size:17px;font-weight:650;color:var(--ink)}
+.studio-link:first-child{padding-right:6%}
+.studio-link+.studio-link{padding-left:6%;border-left:1px solid var(--rule)}
+.studio-link small{display:block;font:400 14px/1.4 var(--sans);margin-top:3px;color:var(--text)}
+.studio-link>span:last-child{margin-left:auto;color:var(--pink);font-size:20px;font-weight:500}
+.studio-link:is(:hover,:focus-visible){color:var(--pink)}
+.demo-pair .orbit-mini svg{height:auto}
+.demo-pair .orbit-mini{width:clamp(46px,9cqi,62px);flex:none;display:grid;place-items:center}
+@container (max-width:520px){
+ .studio-link{gap:8px;font-size:15px}
+ .studio-link small{font-size:13px}
+ .demo-pair .orbit-mini{width:37px}
+ .studio-link>span:last-child{font-size:17px}
+}
+@container (max-width:410px){
+ .demo-pair .orbit-mini{display:none}
+ .studio-link{gap:3px;position:relative}
+ .studio-link>span:last-child{position:absolute;right:0;top:3px}
+ .studio-link:first-child>span:last-child{right:6%}
+ .studio-link small{font-size:clamp(12px,3.7cqi,14px)}
+}
+@container (max-width:302px){
+ .studio-link{font-size:14px}
+ .studio-link>span:last-child{font-size:15px;top:5px}
+}
+
 .orbit-mini svg,.core svg{position:static;width:100%;transform:none}
 .case-link{display:inline-block;margin-top:11px}
 .card h3{text-wrap:pretty}
@@ -470,15 +497,15 @@ form textarea{height:96px}
  .hero p{line-height:1.55;font-size:15px}
  .hero{gap:16px}
  #role{max-width:22ch}
- .studio-link{font-size:14px;gap:10px}
+ 
  .hero .actions a{padding-inline:12px}
- .orbit-mini{width:50px}
+ 
  .filters{gap:5px}
  .filters a{padding:7px 8px}
 }
 @media(min-width:801px) and (max-height:670px){
  .hero{gap:12px}.hero h2{font-size:min(3.8vw,6.6svh)}
- .hero p{font-size:15px;line-height:1.5}.studio-link{padding-top:11px}.orbit-mini{width:53px}
+ .hero p{font-size:15px;line-height:1.5}
 }
 @media(min-width:801px) and (max-height:575px){
  main{padding-block:12px 36px;min-height:100svh}#shell{height:max(412px,calc(100svh - 55px))}
@@ -493,8 +520,8 @@ form textarea{height:96px}
  nav a[aria-label="AI Engineering"]{flex:.85}
  nav a span{font-size:clamp(10px,2.4vw,12px)}
  .eng{display:none}
- .studio-link{font-size:14px;gap:11px}.orbit-mini{width:52px}
- .studio-link>span:last-child{border:0;width:22px}
+ 
+ 
  .hero h2{font-size:clamp(31px,8.45vw,48px)}
  .hero{justify-content:center;gap:clamp(16px,2.65svh,27px)}
  section:has(form){padding-bottom:32px}
@@ -515,8 +542,8 @@ form textarea{height:96px}
 @media(max-width:365px){
  aside{padding-left:7px;gap:6px;grid-template-columns:42px 1fr auto}
  #role{font-size:10.5px}nav a span{font-size:9px}
- .hero .actions span{display:none}.studio-link{font-size:13px;gap:7px}
- .hero h2{font-size:9vw}.orbit-mini{width:42px}
+ .hero .actions span{display:none}
+ .hero h2{font-size:9vw}
 }
 @media(prefers-reduced-motion:no-preference){
  .running .hero mark{animation:tint 9s ease-in-out alternate infinite}
@@ -617,7 +644,7 @@ section:has(.lab){padding-block:min(var(--pad),4.7svh)}
 #role span{display:block;color:var(--violet);font-weight:550;font-size:.94em}
 @media(min-width:801px){.eng{display:block}nav a[aria-label="AI Engineering"]{padding-block:7px}}
 @media(max-width:800px){.legal{padding-bottom:22px}.hero{min-height:clamp(0px,calc(100svh - 340px),505px)}}
-@media(max-width:800px) and (max-height:760px){.hero{gap:15px}.hero p{font-size:15px;line-height:1.53}.hero .studio-link{padding-top:12px}}
+@media(max-width:800px) and (max-height:760px){.hero{gap:15px}.hero p{font-size:15px;line-height:1.53}}
 @media(max-width:380px){aside{gap:7px;grid-template-columns:48px 1fr auto;padding-left:8px}aside footer a:first-child{width:40px}#role{font-size:10.5px}}
 @media(min-width:801px) and (max-height:800px){
  section:has(.lab){padding-block:22px}.lab .filters{margin-block:12px}.lab .intro{margin-bottom:12px}
@@ -873,3 +900,9 @@ section{scroll-padding:12px}
 .lab .model-grid strong{display:inline-block;margin-right:6px}.lab .model-grid p{min-height:40px}.models .switch-row{margin-top:0}.choice-list p{font-size:16px;line-height:1.65}
 @media(max-width:800px){.reading .reader-nav:first-child{top:74px}.lab .model-grid p{min-height:0}.rail nav a{line-height:1.15}}
 
+
+/* Keep the reasoning alongside each project, including static article pages. */
+.reading .case-decision{margin:1.7rem 0;border-inline-start:2px solid var(--violet);padding-inline-start:clamp(15px,2vw,24px)}
+.case-decision small{color:var(--pink);font-size:.76rem;font-weight:650;text-transform:uppercase;letter-spacing:.09em}
+.reading .case-decision h3{margin:.4rem 0 .8rem;line-height:1.2}
+.reading .case-decision p:last-child{margin-bottom:0}
