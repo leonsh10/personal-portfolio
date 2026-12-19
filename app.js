@@ -23,7 +23,7 @@ const jobs=[
     "Mar 2023 – Apr 2024",
     "Stree LLC",
     "Software Engineer",
-    "I built Vue.js components and FastAPI endpoints for PlaySharper, a fantasy football platform. I integrated live scores so players could follow matches without switching apps.",
+    "I used Vue.js and FastAPI to build PlaySharper’s match previews and live match pages. Fantasy football players could check predicted lineups before kickoff, then follow live scores and see who scored or picked up a yellow card.",
     "Vue.js|Python|FastAPI",
     "Remote",
     "play-sharper"
@@ -32,7 +32,7 @@ const jobs=[
     "Aug 2021 – Oct 2024",
     "Gjirafa Inc.",
     "JavaScript Engineer",
-    "I designed the architecture for GjirafaMall’s first mobile app and built the React Native design system all five of us used. I restructured the frontends of GjirafaMall and Gjirafa50, implemented the new designs and improved page speed and security. I prepared the Black Friday site for peak traffic and co-developed the Codex CMS admin interface.",
+    "I designed the architecture for GjirafaMall’s first mobile app and built the React Native design system all five of us used. I restructured the frontends of GjirafaMall and Gjirafa50, implemented the new designs and improved page speed and security. I prepared the Black Friday site for peak traffic and built features for the Codex CMS admin panel.",
     "React Native|Expo|JavaScript|Design systems",
     "Pristina, Kosovo",
     "gjirafamall"
@@ -101,7 +101,7 @@ const work=[
   },
   {
     "title": "PlaySharper",
-    "body": "<p>Is my midfielder likely to start this weekend? PlaySharper puts predicted lineups, player stats and news together so fantasy football players can make that call.</p><p>I built features end to end, from the Vue.js components people used to view and edit data to the Python endpoints that handled those changes in FastAPI.</p><p>Once a match starts, players want to know how their team is doing. I integrated live scores so they could follow the match without switching apps.</p>",
+    "body": "<p>When you pick a fantasy football team, you want to know who’s likely to start. I built the match previews in PlaySharper so you could see the predicted lineup on the pitch and check a player’s details before kickoff.</p><p>Once the game starts, seeing 1–0 is only half the story. Was it your striker who scored? Did your defender pick up a yellow card? I built the match page that showed those updates alongside the live scores.</p><p>I worked on both the Vue.js components and the FastAPI endpoints behind them.</p>",
     "slug": "play-sharper",
     "meta": "Web · Fantasy football",
     "filters": [
@@ -112,7 +112,7 @@ const work=[
   },
   {
     "title": "Codex CMS",
-    "body": "<p>At Gjirafa, I co-developed the Codex CMS admin interface, where editors manage and publish content across several sites. One challenge was helping them tell similar entries apart at a glance.</p><a href=\"codex-dashboard.png\" target=\"_blank\" rel=\"noopener\"><img loading=\"lazy\" src=\"codex-dashboard.png\" alt=\"Open the full Codex dashboard showing entries and their publication status\"></a><p>Take the two entries called “The Great Muffin Makeover” in the screenshot. One is for a magazine and the other is for print. An editor can see which is which, who created each one and when it went live, all without opening either entry.</p><p>Behind that list, Codex lets teams define their own content types, manage media and connect the CMS to other tools.</p><p><a href=\"https://docs.codex.gjirafa.tech/\">Read the Codex documentation ↗</a></p>",
+    "body": "<p>At Gjirafa, I built features for the Codex CMS admin panel. Editors used it to publish across several sites, and sometimes two pieces had exactly the same title.</p><a href=\"codex-dashboard.png\" target=\"_blank\" rel=\"noopener\"><img loading=\"lazy\" src=\"codex-dashboard.png\" alt=\"Open the full Codex dashboard showing entries and their publication status\"></a><p>Take the two entries called “The Great Muffin Makeover” in the screenshot. One is for a magazine and the other is for print. An editor can see which is which, who created each one and when it went live, all without opening either entry.</p><p>Behind that list, Codex lets teams define their own content types, manage media and connect the CMS to other tools.</p><p><a href=\"https://docs.codex.gjirafa.tech/\">Read the Codex documentation ↗</a></p>",
     "slug": "codex",
     "meta": "Web · Publishing",
     "filters": [
@@ -455,7 +455,7 @@ function resumePage(i){
 
 const milestones=[
  ['Web and mobile at Gjirafa','I overhauled two online stores and designed the architecture for GjirafaMall’s first mobile app.','gjirafamall','GjirafaMall'],
- ['Across the stack','I built features in Vue.js and FastAPI and integrated live scores into PlaySharper.','play-sharper','PlaySharper'],
+ ['Matchday at PlaySharper','I built match previews with predicted lineups and a live view showing goalscorers and yellow cards.','play-sharper','PlaySharper'],
  ['Leading the engineering team','I led the engineering team and designed one API for the website, family app and admin dashboard.','dp-platform','Caregiver platform'],
  ['Applied AI in production','When an agent can issue a refund, a timeout becomes a product decision. I work on how we recover and what we check before we reply.','ai-agent','Patient support']
 ]
