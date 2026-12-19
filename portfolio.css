@@ -911,3 +911,21 @@ section{scroll-padding:12px}
 .reading .app-screens>a{display:block;max-width:74svh;margin:auto;cursor:zoom-in;border-radius:15px}
 .reading .app-screens .cover{margin:0;aspect-ratio:1200/648;max-height:none}
 .app-screens figcaption{font-size:13px;line-height:1.5;margin-top:9px}
+
+/* Case study flows use HTML labels so the text stays legible on small screens. */
+.flow-map{display:grid;justify-items:center;gap:24px;margin:20px auto 7px;max-width:494px;font-size:14px;font-weight:580;line-height:1.32;--wire:color-mix(in srgb,var(--violet) 68%,var(--surface))}
+.flow-box,.flow-branches>div{position:relative;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:11px 12px;display:grid;place-items:center}
+.flow-box{width:min(82%,284px)}
+.flow-main{border-color:var(--pink);background:color-mix(in srgb,var(--pink) 10%,var(--surface))}
+.flow-box:not(:last-child)::after,.flow-branches:not(:last-child)::after{content:"";position:absolute;top:100%;left:50%;width:1px;height:25px;background:var(--wire)}
+.flow-box+.flow-box::before,.flow-branches+.flow-box::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%);border:4px solid transparent;border-top:6px solid var(--wire);border-bottom:0}
+.flow-branches{position:relative;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-top:14px}
+.flow-branches:not(:last-child){padding-bottom:14px}
+.flow-branches::before,.flow-branches:not(:last-child)::after{content:"";position:absolute;top:0;left:calc(100% / 6);width:calc(200% / 3);height:14px;border:1px solid var(--wire);border-bottom:0;border-radius:8px 8px 0 0;background:none}
+.flow-branches:not(:last-child)::after{top:auto;bottom:0;transform:rotate(180deg)}
+.flow-branches>div{margin:0 4px;gap:6px;padding:11px 2px;align-content:start}
+.flow-branches>div:nth-child(2)::before,.flow-branches:not(:last-child)>div:nth-child(2)::after{content:"";position:absolute;bottom:100%;left:50%;height:15px;width:1px;background:var(--wire)}
+.flow-branches:not(:last-child)>div:nth-child(2)::after{bottom:auto;top:100%;height:39px}
+.diagram .flow-branches svg{width:22px;height:22px;color:var(--violet);margin:0}
+.flow figcaption{padding-inline:8px}
+@media(max-width:460px){.flow-map{font-size:13px}.flow-branches>div{margin-inline:2px;font-size:12px}.flow-box{padding:10px}}

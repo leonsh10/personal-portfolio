@@ -23,8 +23,8 @@ const jobs=[
     "Mar 2023 – Apr 2024",
     "Stree LLC",
     "Software Engineer",
-    "I used Vue.js and FastAPI to build PlaySharper’s match previews and live match pages. Fantasy football players could check predicted lineups before kickoff, then follow live scores and see who scored or picked up a yellow card.",
-    "Vue.js|Python|FastAPI",
+    "I built match previews with predicted lineups and interactive player cards for PlaySharper. I worked across Vue.js and FastAPI to bring live scores, goalscorers and yellow cards into the match view.",
+    "Vue.js|Python|FastAPI|REST APIs",
     "Remote",
     "play-sharper"
   ],
@@ -32,8 +32,8 @@ const jobs=[
     "Aug 2021 – Oct 2024",
     "Gjirafa Inc.",
     "JavaScript Engineer",
-    "I designed the architecture for GjirafaMall’s first mobile app and built the React Native design system all five of us used. I restructured the frontends of GjirafaMall and Gjirafa50, implemented the new designs and improved page speed and security. I prepared the Black Friday site for peak traffic and built features for the Codex CMS admin panel.",
-    "React Native|Expo|JavaScript|Design systems",
+    "I designed the architecture for GjirafaMall’s first mobile app and built the React Native design system our team used. I also rebuilt the GjirafaMall and Gjirafa50 storefronts, improved performance and security, prepared the Black Friday site for peak traffic and built dynamic forms and reusable components for Codex CMS.",
+    "React Native|Vue.js|Nuxt.js|TypeScript|GraphQL|Design systems",
     "Pristina, Kosovo",
     "gjirafamall"
   ],
@@ -101,25 +101,29 @@ const work=[
   },
   {
     "title": "PlaySharper",
-    "body": "<p>When you pick a fantasy football team, you want to know who’s likely to start. I built the match previews in PlaySharper so you could see the predicted lineup on the pitch and check a player’s details before kickoff.</p><p>Once the game starts, seeing 1–0 is only half the story. Was it your striker who scored? Did your defender pick up a yellow card? I built the match page that showed those updates alongside the live scores.</p><p>I worked on both the Vue.js components and the FastAPI endpoints behind them.</p>",
+    "body": "<p>If you play fantasy football, you probably know the feeling. You spend all week deciding who to pick, then find out just before kickoff that your striker is on the bench.</p>\n<p>At PlaySharper, I built features for the hours before kickoff and the 90 minutes that followed. Before kickoff, players wanted to know who was likely to start. Once the game began, they wanted to know how their picks were doing.</p>\n<h3>Before kickoff</h3>\n<p>I built match previews that showed the predicted lineup on a pitch. The players’ positions changed with the formation. You could open a player’s card to check their stats and see how likely they were to start.</p>\n<p>I also worked on showing injuries and player availability, along with the confirmed lineups once the teams announced them.</p>\n<h3>Following a match live</h3>\n<p>A score of 1–0 doesn’t tell you whether it was your striker who scored or your defender who picked up a yellow card. I built the match view so you could follow live scores and see each goal and booking as it happened.</p>\n<h3>Behind the screens</h3>\n<p>We used a third-party sports provider for team, player and match data. I built reusable Vue.js components and developed REST endpoints in Python with FastAPI.</p>\n<figure class=\"diagram flow\"><figcaption>From sports data to the match screen</figcaption><div class=\"flow-map\" role=\"img\" aria-label=\"A third-party provider supplied sports data. The Vue.js frontend used REST endpoints in FastAPI to display lineups, player cards and live match events. For example, a goal appears in the match view with the scorer’s name.\"><div class=\"flow-box\">Sports data provider</div><div class=\"flow-box flow-main\">FastAPI backend</div><div class=\"flow-box\">REST API</div><div class=\"flow-box\">Vue.js frontend</div><div class=\"flow-branches\"><div><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-width=\"1.65\" aria-hidden=\"true\"><path d=\"M3 4h18v16H3zM3 12h18M9 4v3h6V4M9 20v-3h6v3M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0\"/></svg>Lineups</div><div><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-width=\"1.65\" aria-hidden=\"true\"><path d=\"M4 3h16v18H4zM15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0M7 18c0-5 10-5 10 0\"/></svg>Player cards</div><div><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-width=\"1.65\" aria-hidden=\"true\"><path d=\"M2 12h5l3-8 4 16 3-8h5\"/></svg>Live matches</div></div></div><details><summary>Read the flow</summary><p>A third-party provider supplied sports data. The Vue.js frontend used REST endpoints in FastAPI to display lineups, player cards and live match events. For example, a goal appears in the match view with the scorer’s name.</p></details></figure>\n<p>What I liked about this project was getting to work on the whole feature. I could follow a piece of data from the API response all the way to the player card someone would open a few minutes before kickoff.</p>",
     "slug": "play-sharper",
-    "meta": "Web · Fantasy football",
+    "meta": "PlaySharper · Fantasy football",
     "filters": [
       1
     ],
     "image": "play-sharper.png",
-    "alt": "Predicted Bayern Munich lineup with a player card for Thomas Müller"
+    "alt": "Predicted Bayern Munich lineup with a player card for Thomas Müller",
+    "headline": "From predicted lineups to the final whistle",
+    "summary": "<dl class=\"intro-grid\"><div><dt>Role</dt><dd>Software Engineer</dd></div><div><dt>Company</dt><dd>Stree LLC</dd></div><div><dt>Stack</dt><dd>Vue.js, Python, FastAPI</dd></div><div><dt>Domain</dt><dd>Fantasy football</dd></div></dl>"
   },
   {
     "title": "Codex CMS",
-    "body": "<p>At Gjirafa, I built features for the Codex CMS admin panel. Editors used it to publish across several sites, and sometimes two pieces had exactly the same title.</p><a href=\"codex-dashboard.png\" target=\"_blank\" rel=\"noopener\"><img loading=\"lazy\" src=\"codex-dashboard.png\" alt=\"Open the full Codex dashboard showing entries and their publication status\"></a><p>Take the two entries called “The Great Muffin Makeover” in the screenshot. One is for a magazine and the other is for print. An editor can see which is which, who created each one and when it went live, all without opening either entry.</p><p>Behind that list, Codex lets teams define their own content types, manage media and connect the CMS to other tools.</p><p><a href=\"https://docs.codex.gjirafa.tech/\">Read the Codex documentation ↗</a></p>",
+    "body": "<p>Building a form for an article is fairly straightforward. You know you’ll need a title, some text, an image and probably an author.</p>\n<p>Things get more interesting when the person using your application can decide what the form should look like.</p>\n<p>At Gjirafa, I worked on the frontend of the Codex CMS admin panel. Editorial teams used it to manage and publish content across multiple websites.</p>\n<h3>A different form every time</h3>\n<p>An article might have a gallery and a reference to an author. A recipe might need a list of ingredients and a series of steps. Editors could define both without waiting for us to build a new screen.</p>\n<p>I built reusable Vue components for fields like rich text, media, content references and repeatable groups. The backend supplied the field definitions, and each component received its configuration through props.</p>\n<figure class=\"diagram flow\"><figcaption>How a content type becomes a form</figcaption><div class=\"flow-map\" role=\"img\" aria-label=\"The content type tells the editor which Vue components to render. Text, media and reference fields share validation rules and form state. A separate layer handles requests to GraphQL and REST APIs.\"><div class=\"flow-box\">Content type configuration</div><div class=\"flow-box flow-main\">Dynamic form renderer</div><div class=\"flow-branches\"><div><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-width=\"1.65\" aria-hidden=\"true\"><path d=\"M4 7V4h16v3M12 4v16M8 20h8\"/></svg>Text</div><div><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-width=\"1.65\" aria-hidden=\"true\"><path d=\"M3 4h18v16H3zM3 17l5-5 4 4 4-5 5 6M10 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0\"/></svg>Media</div><div><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-width=\"1.65\" aria-hidden=\"true\"><path d=\"M10 13a5 5 0 0 1 0-7l2-2a5 5 0 0 1 7 7l-2 2M14 11a5 5 0 0 1 0 7l-2 2a5 5 0 0 1-7-7l2-2\"/></svg>References</div></div><div class=\"flow-box\">Form state and validation</div><div class=\"flow-box\">GraphQL and REST APIs</div></div><details><summary>Read the flow</summary><p>The content type tells the editor which Vue components to render. Text, media and reference fields share validation rules and form state. A separate layer handles requests to GraphQL and REST APIs.</p></details></figure>\n<h3>Keeping track of everything</h3>\n<p>Imagine editing a recipe. You add three ingredients, move the last one to the top and delete the second. If one of the quantities is missing, the validation message still has to appear next to the right ingredient.</p>\n<p>Keeping those changes straight was one of the harder parts of the job. I broke larger forms into smaller components, used Vuex for shared state and reused validation rules across field types.</p>\n<a href=\"codex-dashboard.png\" target=\"_blank\" rel=\"noopener\"><img loading=\"lazy\" src=\"codex-dashboard.png\" alt=\"Open the full Codex dashboard showing content entries and publication status\"></a>\n<h3>Where reuse gets complicated</h3>\n<p>A component that works well in one form can get awkward to change once several other forms depend on it. I refactored components as new requirements came in and kept the GraphQL and REST calls separate from the UI.</p>\n<p>One habit I took away from Codex is to look at the second form that uses a component before changing it for the first.</p>\n<p><a href=\"/writing/cms-sass/\">How many recipes did I just change? →</a></p>\n<p><a href=\"https://docs.codex.gjirafa.tech/\">Read the Codex documentation ↗</a></p>",
     "slug": "codex",
-    "meta": "Web · Publishing",
+    "meta": "Codex CMS · Publishing",
     "filters": [
       1
     ],
     "image": "codex.jpg",
-    "alt": "Codex content management system"
+    "alt": "Codex content management system",
+    "headline": "Building an editor for content we couldn’t predict",
+    "summary": "<dl class=\"intro-grid\"><div><dt>Role</dt><dd>JavaScript Engineer</dd></div><div><dt>Company</dt><dd>Gjirafa</dd></div><div><dt>Stack</dt><dd>Vue.js, Nuxt.js, TypeScript, Vuex</dd></div><div><dt>Domain</dt><dd>Content management</dd></div></dl>"
   }
 ]
 const posts=[
@@ -432,7 +436,7 @@ const services=`<div class="services">
 const tech=[
  ['Applied AI','RAG|HyDE|Pinecone|Tool calling|LLM evaluations|Langfuse'],
  ['Programming languages','TypeScript|Python|JavaScript|SQL'],
- ['Web & mobile','React|Next.js|Vue.js|React Native|Expo'],
+ ['Web & mobile','React|Next.js|Vue.js|Nuxt.js|React Native|Expo'],
  ['Backend & APIs','Node.js|NestJS|FastAPI|GraphQL|REST'],
  ['Data & messaging','PostgreSQL|Redis|BullMQ'],
  ['Delivery & testing','Azure|Docker|Azure DevOps|GitHub Actions|Playwright|Jest'],
@@ -455,7 +459,7 @@ function resumePage(i){
 
 const milestones=[
  ['Web and mobile at Gjirafa','I overhauled two online stores and designed the architecture for GjirafaMall’s first mobile app.','gjirafamall','GjirafaMall'],
- ['Matchday at PlaySharper','I built match previews with predicted lineups and a live view showing goalscorers and yellow cards.','play-sharper','PlaySharper'],
+ ['Matchday at PlaySharper','I built lineup previews and player cards, then brought live scores, goalscorers and yellow cards into the match view.','play-sharper','PlaySharper'],
  ['Leading the engineering team','I led the engineering team and designed one API for the website, family app and admin dashboard.','dp-platform','Caregiver platform'],
  ['Applied AI in production','When an agent can issue a refund, a timeout becomes a product decision. I work on how we recover and what we check before we reply.','ai-agent','Patient support']
 ]
@@ -513,9 +517,9 @@ const cover = item.coverSource
   ? '<figure class="app-screens"><a href="'+item.image+'" aria-label="View full size: '+item.alt+'">'+image+'</a><figcaption><a href="'+item.coverSource+'" target="_blank" rel="noopener">Current iOS screens from the App Store ↗</a></figcaption></figure>'
   : image
 const group=list.filter(t=>!i||t.filters.includes(i)),next=group[(group.indexOf(item)+1)%group.length]
-return '<div class="reading"><div class="line reader-nav"><a class="back" href="#'+tab+(i?'/'+i:'')+'">← '+menu[tab]+'</a>'+(group.length>1?'<a class="back" href="'+slugFor(tab,next,i)+'">Next '+(blog?'article':'project')+' →</a>':'')+'</div><small class="kicker">'+navLabel(item,blog)+'</small><h2>'+item.title+'</h2>'+(item.summary||'')+cover+item.body+(blog?'':'<div class="path-links"><a href="#works/decisions">Explore engineering decisions →</a></div>')+'<div class="line"><a href="#'+tab+(i?'/'+i:'')+'">← '+menu[tab]+'</a>'+(blog&&group.length>1?'<a href="'+slugFor(tab,next,i)+'">Next article →</a>':'<a href="#contact">Get in touch ↗</a>')+'</div></div>'
+return '<div class="reading"><div class="line reader-nav"><a class="back" href="#'+tab+(i?'/'+i:'')+'">← '+menu[tab]+'</a>'+(group.length>1?'<a class="back" href="'+slugFor(tab,next,i)+'">Next '+(blog?'article':'project')+' →</a>':'')+'</div><small class="kicker">'+navLabel(item,blog)+'</small><h2>'+(item.headline||item.title)+'</h2>'+(item.summary||'')+cover+item.body+(blog?'':'<div class="path-links"><a href="#works/decisions">Explore engineering decisions →</a></div>')+'<div class="line"><a href="#'+tab+(i?'/'+i:'')+'">← '+menu[tab]+'</a>'+(blog&&group.length>1?'<a href="'+slugFor(tab,next,i)+'">Next article →</a>':'<a href="#contact">Get in touch ↗</a>')+'</div></div>'
 }
-return heading(tab,blog?'Notes on engineering':'Selected work')+(blog?'':'<div class="path-links"><a href="#works/decisions">Engineering decisions →</a><a href="#resume/4">Career timeline →</a></div>')+filters(tab,names,i)+'<div class="cards">'+list.filter(t=>!i||t.filters.includes(i)).map(t=>'<a class="card" href="'+slugFor(tab,t,i)+'"><div class="media"><img loading="lazy" decoding="async" src="'+t.image+'" alt=""></div><div class="desc"><small>'+t.meta+'</small><h3>'+t.title+'</h3></div><span class="more">'+(blog?'Read article':(['ai-agent','dp-platform','gjirafamall'].includes(t.slug)?'Read case study':'View project'))+' ↗'+(blog?'<span>'+readingTime(t)+'</span>':'')+'</span></a>').join('')+'</div>'
+return heading(tab,blog?'Notes on engineering':'Selected work')+(blog?'':'<div class="path-links"><a href="#works/decisions">Engineering decisions →</a><a href="#resume/4">Career timeline →</a></div>')+filters(tab,names,i)+'<div class="cards">'+list.filter(t=>!i||t.filters.includes(i)).map(t=>'<a class="card" href="'+slugFor(tab,t,i)+'"><div class="media"><img loading="lazy" decoding="async" src="'+t.image+'" alt=""></div><div class="desc"><small>'+t.meta+'</small><h3>'+t.title+'</h3></div><span class="more">'+(blog?'Read article':(t.slug==='tracebench'?'View project':'Read case study'))+' ↗'+(blog?'<span>'+readingTime(t)+'</span>':'')+'</span></a>').join('')+'</div>'
 }
 form.addEventListener('input',event=>{
  event.target.setCustomValidity('')
