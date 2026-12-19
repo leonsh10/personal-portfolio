@@ -14,15 +14,15 @@ function renderLab(part,sub){
 }
 const stages=[
  ['memory','Memory','What do we already know?','The customer has already shared an order number. I keep that reference and the last tool result in the conversation, even when the model changes.','Try a model outage','outage'],
- ['search','Retrieval','How do we find the right rule?','“Can I get my money back?” might match an article called “Returns”. With HyDE I use a hypothetical answer to search Pinecone. The retrieved policy is what grounds the reply.','Try retrieval','success'],
+ ['search','Retrieval','How do we find the right rule?','“Can I get my money back?” might match an article called “Returns”. The demo uses a hypothetical answer to find related words. The store policy supplies the facts.','Try retrieval','success'],
  ['loop','Agent loop','What should happen next?','The agent checks the order, looks at the result and decides whether it can act. If the order belongs to someone else, it stops and asks a person for help.','See a handoff','handoff'],
  ['tools','Tools','What if the same call runs twice?','I separate looking up an order from changing it. In this demo the refund has a unique key. A retry with that key returns the existing result and leaves the balance alone.','Replay a refund','duplicate'],
- ['fallback','Fallback','What if a model goes offline?','I retry temporary errors with a delay. If the first provider stays unavailable, the next model gets the context and tool results in its own format.','Simulate an outage','outage'],
- ['validation','Validation','Did the action really happen?','Before the customer sees a response, another model checks it. If the draft says “refunded” but the tool only says “pending”, the agent must try again.','Catch a bad reply','validation']
+ ['fallback','Fallback','What if a model goes offline?','In this simulation, you can change the retry limit and watch what happens when one of two providers goes offline.','Simulate an outage','outage'],
+ ['validation','Validation','Did the action really happen?','The simulator checks the reply against the result. If the draft says “refunded” but the tool only says “pending”, the agent must try again.','Catch a bad reply','validation']
 ]
 function architectureDemo(el,key){
  let selected=Math.max(0,stages.findIndex(s=>s[0]===key))
- el.innerHTML=`<p class="intro">Select a component to see how I build a support agent.</p>
+ el.innerHTML=`<p class="intro">Reliability Lab is my independent simulation. Explore a fictional store’s support agent using the controls below.</p>
  <div class="architecture">
   <div class="circuit" role="group" aria-label="Agent components">
   <svg viewBox="0 0 320 320" aria-hidden="true" class="wires">
@@ -52,7 +52,7 @@ function playground(el,sub){
  const engine=ReliabilityLab
  const range=(title,name,min,max,step=1,unit='')=>`<label class="slider"><span>${title} <output data-for="${name}"></output></span><input type="range" aria-label="${title}" name="${name}" min="${min}" max="${max}" step="${step}" data-unit="${unit}"></label>`
  el.innerHTML=`<div class="lab-legend"><span>Reliability lab</span><a href="https://github.com/leonsh10/agent-reliability-lab" target="_blank" rel="noopener">Source & tests ↗</a></div>
- <p class="intro">A simulated $39 refund. Change the rules and follow one request or compare 100 trials.</p>
+ <p class="intro">An independent simulation of a $39 refund at a fictional store. Follow one request or compare 100 trials.</p>
  <div class="lab-desk">
  <div class="controls">
  <label>Scenario<select id="scenario">${Object.entries(scenarios).map(([k,name])=>`<option value="${k}" ${k===key?'selected':''}>${name}</option>`).join('')}</select></label>
@@ -191,7 +191,7 @@ function evaluations(el){
  <div class="bench">
  <div class="compare">${['Reference','Compare with'].map((name,i)=>`<label>${name}<select>${configs.map(([label],j)=>`<option value="${j}" ${i===j?'selected':''}>${label}</option>`).join('')}</select></label>`).join('')}</div>
  <div class="graphs"></div><p class="takeaway" aria-live="polite"></p></div>
- <p class="bench-note">At work I replay de-identified conversations locally several times and check the replies and tool calls. A separate model validates replies in production. <a href="#blog/agent-evaluations">Which conversations would I read first? →</a></p>
+ <p class="bench-note">These results are fictional. In my own evaluations, I repeat test cases to see whether an agent makes consistent choices. <a href="#blog/agent-evaluations">Which conversations would I read first? →</a></p>
  <p class="bench-note">For a closer look at individual tool calls, <a href="#works/tracebench">try Tracebench →</a></p>`
  const pair=[...el.querySelectorAll('select')]
  function display(){
