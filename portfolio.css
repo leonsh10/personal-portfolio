@@ -906,3 +906,8 @@ section{scroll-padding:12px}
 .case-decision small{color:var(--pink);font-size:.76rem;font-weight:650;text-transform:uppercase;letter-spacing:.09em}
 .reading .case-decision h3{margin:.4rem 0 .8rem;line-height:1.2}
 .reading .case-decision p:last-child{margin-bottom:0}
+
+.reading .app-screens{margin:22px auto 28px;text-align:center}
+.reading .app-screens>a{display:block;max-width:74svh;margin:auto;cursor:zoom-in;border-radius:15px}
+.reading .app-screens .cover{margin:0;aspect-ratio:1200/648;max-height:none}
+.app-screens figcaption{font-size:13px;line-height:1.5;margin-top:9px}

@@ -95,7 +95,8 @@ const work=[
       3
     ],
     "image": "gjirafamall.jpg",
-    "alt": "GjirafaMall storefront with a product promotion and category menu",
+    "alt": "GjirafaMall on iPhone showing product details, the catalog and order tracking",
+    "coverSource": "https://apps.apple.com/xk/app/gjirafamall/id6504552763",
     "summary": "<dl class=\"intro-grid\"><div><dt>Role</dt><dd>JavaScript Engineer</dd></div><div><dt>Team</dt><dd>Five engineers</dd></div><div><dt>Stack</dt><dd>React Native and Expo</dd></div><div><dt>Release</dt><dd>App Store and Google Play</dd></div></dl>"
   },
   {
@@ -507,8 +508,12 @@ const blog=tab==='blog',list=blog?posts:work,names=blog?['All','Leadership','Arc
 let item=list.find(e=>e.slug===slug),i=Number(item?back:slug)||0
 if(!Number.isInteger(i)||!names[i]||(item&&i&&!item.filters.includes(i)))i=0
 if(item){
+const image = '<img fetchpriority="high" class="cover'+(blog?' post-cover':'')+'" src="'+item.image+'" alt="'+(item.alt||'')+'">'
+const cover = item.coverSource
+  ? '<figure class="app-screens"><a href="'+item.image+'" aria-label="View full size: '+item.alt+'">'+image+'</a><figcaption><a href="'+item.coverSource+'" target="_blank" rel="noopener">Current iOS screens from the App Store ↗</a></figcaption></figure>'
+  : image
 const group=list.filter(t=>!i||t.filters.includes(i)),next=group[(group.indexOf(item)+1)%group.length]
-return '<div class="reading"><div class="line reader-nav"><a class="back" href="#'+tab+(i?'/'+i:'')+'">← '+menu[tab]+'</a>'+(group.length>1?'<a class="back" href="'+slugFor(tab,next,i)+'">Next '+(blog?'article':'project')+' →</a>':'')+'</div><small class="kicker">'+navLabel(item,blog)+'</small><h2>'+item.title+'</h2>'+(item.summary||'')+'<img fetchpriority="high" class="cover'+(blog?' post-cover':'')+'" src="'+item.image+'" alt="'+(item.alt||'')+'">'+item.body+(blog?'':'<div class="path-links"><a href="#works/decisions">Explore engineering decisions →</a></div>')+'<div class="line"><a href="#'+tab+(i?'/'+i:'')+'">← '+menu[tab]+'</a>'+(blog&&group.length>1?'<a href="'+slugFor(tab,next,i)+'">Next article →</a>':'<a href="#contact">Get in touch ↗</a>')+'</div></div>'
+return '<div class="reading"><div class="line reader-nav"><a class="back" href="#'+tab+(i?'/'+i:'')+'">← '+menu[tab]+'</a>'+(group.length>1?'<a class="back" href="'+slugFor(tab,next,i)+'">Next '+(blog?'article':'project')+' →</a>':'')+'</div><small class="kicker">'+navLabel(item,blog)+'</small><h2>'+item.title+'</h2>'+(item.summary||'')+cover+item.body+(blog?'':'<div class="path-links"><a href="#works/decisions">Explore engineering decisions →</a></div>')+'<div class="line"><a href="#'+tab+(i?'/'+i:'')+'">← '+menu[tab]+'</a>'+(blog&&group.length>1?'<a href="'+slugFor(tab,next,i)+'">Next article →</a>':'<a href="#contact">Get in touch ↗</a>')+'</div></div>'
 }
 return heading(tab,blog?'Notes on engineering':'Selected work')+(blog?'':'<div class="path-links"><a href="#works/decisions">Engineering decisions →</a><a href="#resume/4">Career timeline →</a></div>')+filters(tab,names,i)+'<div class="cards">'+list.filter(t=>!i||t.filters.includes(i)).map(t=>'<a class="card" href="'+slugFor(tab,t,i)+'"><div class="media"><img loading="lazy" decoding="async" src="'+t.image+'" alt=""></div><div class="desc"><small>'+t.meta+'</small><h3>'+t.title+'</h3></div><span class="more">'+(blog?'Read article':(['ai-agent','dp-platform','gjirafamall'].includes(t.slug)?'Read case study':'View project'))+' ↗'+(blog?'<span>'+readingTime(t)+'</span>':'')+'</span></a>').join('')+'</div>'
 }
