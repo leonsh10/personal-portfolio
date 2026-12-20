@@ -531,7 +531,8 @@ form textarea{height:96px}
  .reading .stack span{padding:7px;font-size:12px}
 }
 @media(max-width:440px){
- .hero .actions a:first-child{flex:1.3}
+ .hero .actions a:first-child{flex:1}
+ .hero .actions a.secondary{flex:1.36}
  .switches{position:absolute;top:calc(-100% - 36px);right:0;display:none}
  .rail{gap:0}
  aside{padding-right:44px;position:relative}
@@ -929,3 +930,11 @@ section{scroll-padding:12px}
 .diagram .flow-branches svg{width:22px;height:22px;color:var(--violet);margin:0}
 .flow figcaption{padding-inline:8px}
 @media(max-width:460px){.flow-map{font-size:13px}.flow-branches>div{margin-inline:2px;font-size:12px}.flow-box{padding:10px}}
+
+@media(max-width:435px){
+ .hero .actions a{padding-inline:4px;gap:3px}
+ .hero .actions a span{display:none}
+}
+@media(max-width:355px){
+ .hero .actions a{font-size:12px}
+}
