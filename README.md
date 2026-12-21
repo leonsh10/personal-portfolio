@@ -8,7 +8,7 @@ This is my portfolio, with six project write-ups and ten essays about software e
 
 ## Tracebench
 
-[Compare agent runs](https://leonsh10.github.io/tracebench/) or [inspect the source](https://github.com/leonsh10/tracebench). The [project page](https://leonshala.dev/work/tracebench/) walks through the dashboard. I wrote about [the workspace regression](https://leonshala.dev/writing/wrong-workspace/) in the demo.
+I ran three support requests through Qwen3 with two different prompts. [Replay the benchmark](https://leonsh10.github.io/tracebench/?run=qwen3) or [read why the release was blocked](https://leonshala.dev/work/tracebench/). The [source and reproduction steps](https://github.com/leonsh10/tracebench/tree/main/docs/benchmarks/qwen3-1.7b) are on GitHub. The [workspace article](https://leonshala.dev/writing/wrong-workspace/) uses the separate 16-case demo.
 
 ## Explore the lab
 

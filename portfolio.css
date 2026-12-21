@@ -938,3 +938,6 @@ section{scroll-padding:12px}
 @media(max-width:355px){
  .hero .actions a{font-size:12px}
 }
+.reading .benchmark-cover{display:block;border-radius:16px;margin:16px 0 24px}
+.reading .benchmark-cover .cover{margin:0;max-height:none}
+.reading .benchmark-cover:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
