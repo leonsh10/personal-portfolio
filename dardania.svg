@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 648" width="1200" height="648">
+  <title>A caregiver and an older person</title>
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#ffdfdc"/><stop offset=".5" stop-color="#eadfff"/><stop offset="1" stop-color="#bbbcff"/></linearGradient>
+    <linearGradient id="pink" x2=".4" y2="1"><stop stop-color="#fff2e8"/><stop offset="1" stop-color="#ffbdce"/></linearGradient>
+    <linearGradient id="blue" x2=".8" y2="1"><stop stop-color="#effaff"/><stop offset="1" stop-color="#a2acfe"/></linearGradient>
+    <clipPath id="circle"><circle r="206"/></clipPath>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v648H0z"/>
+  <g fill="none" stroke="#fff" opacity=".64" stroke-width="3">
+    <ellipse cx="600" cy="324" rx="641" ry="224" transform="rotate(-19 600 324)"/>
+    <ellipse cx="600" cy="324" rx="710" ry="265" transform="rotate(-19 600 324)"/>
+  </g>
+  <path fill="#fff" d="M121 95q4 35 34 39-30 5-34 39-5-34-34-39 29-4 34-39m941 369q5 41 40 47-35 5-40 47-5-42-40-47 35-6 40-47"/>
+  <g transform="translate(354 332)">
+    <circle r="220" fill="#794799" opacity=".11" cy="9"/>
+    <circle r="218" fill="#fff9ff"/>
+    <g clip-path="url(#circle)">
+      <circle r="206" fill="url(#pink)"/>
+      <path fill="#322243" d="M-119-58C-141-156-9-189 42-138 96-149 110-97 88-55L29 67-104 79Z"/>
+      <circle cx="-107" cy="-91" r="61" fill="#322243"/>
+      <path fill="none" stroke="#563556" stroke-width="7" stroke-linecap="round" d="M-147-96q3-29 34-35M-95-45q-17-56 36-84"/>
+      <path fill="#b65d48" d="M-58-1h91l2 118-117-2z"/>
+      <path fill="#864052" d="M-57 2h85l6 78q-59-4-91-78"/>
+      <path fill="#bd6951" d="M-57-57Q-8-57 35-119q39 12 47 71L104-9Q107-3 87 1 87 65 43 62-22 61-53 4-89 2-87-25q2-23 30-14z"/>
+      <path fill="none" stroke="#361d35" stroke-width="5" stroke-linecap="round" d="M25-53q11-11 27-4M41 17q14 17 35 5M-70-24q10-4 15 9"/>
+      <ellipse cx="47" cy="-34" rx="5.5" ry="9" fill="#311d36"/>
+      <ellipse cx="19" cy="-5" rx="17" ry="9" fill="#ee846e"/>
+      <circle cx="-64" cy="-3" r="9" fill="#fff1bf"/>
+      <path fill="#d73675" d="M-85 73Q-32 134 39 73 133 88 158 228H-182Q-174 111-85 73"/>
+      <path fill="#ff6a94" d="M-74 53l54 54-41 35-42-61zm108 10-54 44 38 34 37-65z"/>
+      <path fill="none" stroke="#f899b8" stroke-width="5" d="M-20 107v102"/>
+      <path fill="#fff8f1" d="M61 145h14v14h14v14H75v14H61v-14H47v-14h14z"/>
+    </g>
+  </g>
+  <g transform="translate(846 316)">
+    <circle r="220" fill="#563799" opacity=".11" cy="9"/>
+    <circle r="218" fill="#fffaff"/>
+    <g clip-path="url(#circle)">
+      <circle r="206" fill="url(#blue)"/>
+      <path fill="#ee996c" d="M-37-1h95l8 109-119 17z"/>
+      <path fill="#cb725c" d="M59-10Q38 65-47 81L-35-8Z"/>
+      <path fill="#ffbd91" d="M-84-66q15-84 122-55l41 103Q48 67-45 62-87 62-89 6q-25-3-22-10l24-39z"/>
+      <path fill="#fcfaff" d="M-83-65q-53-32-4-65-4-30 47-34 45-43 95 1 53-3 56 53 44 44-12 94L54 10 31-47Q5-56 3-99q-46 43-86 34"/>
+      <path fill="#ded6ed" d="M3-99q25 49 64 40l-2 38-14 30-21-46Q3-55 3-99"/>
+      <circle cx="54" cy="-17" r="22" fill="#ffbd91"/>
+      <path fill="none" stroke="#613244" stroke-width="5" stroke-linecap="round" d="M-65 19q19 14 37-5m-27-74q12-6 24 1M50-17q3-9 12-7"/>
+      <ellipse cx="-47" cy="-33" rx="5" ry="8" fill="#352544"/>
+      <ellipse cx="-6" cy="0" rx="16" ry="9" fill="#f5997c"/>
+      <g fill="none" stroke="#322243" stroke-width="6">
+        <circle cx="-47" cy="-31" r="27"/><path d="M-20-31l59-2m-113 1q-5-5-14-2"/>
+        <path d="M-88-54q-23 0-20 24 0 22 20 22"/>
+      </g>
+      <path fill="#544298" d="M-45 66q32 33 111-5 114 35 115 167h-335q9-117 109-162"/>
+      <path fill="#fff2e8" d="M-57 75l45 84L77 71l-14-17-81 44-23-42z"/>
+      <path fill="none" stroke="#7f6bce" stroke-width="11" d="M-64 83l50 88 96-94"/>
+    </g>
+  </g>
+  <g transform="translate(600 324)">
+    <circle cy="8" r="79" fill="#512152" opacity=".15"/>
+    <circle r="79" fill="#fff"/>
+    <path d="M0 42C-11 30-49 9-49-16-49-46-16-54 0-30 17-54 49-46 49-16 49 9 11 30 0 42" fill="#ed387a"/>
+  </g>
+</svg>
