@@ -5,7 +5,7 @@ function stopRun(){clearTimeout(runTimer)}
 function renderLab(part,sub){
  const page=Object.hasOwn(labViews,part)?part:'architecture'
  view.innerHTML=`<div class="lab">
-  <div class="lab-title"><h2>AI Engineering</h2><span class="lab-dot">Interactive demo</span></div>
+  <div class="lab-title"><h2>AI Engineering</h2><span class="lab-dot">${page==='playground'&&sub==='recovery'?'SQLite replay':'Interactive demo'}</span></div>
   <div class="filters" role="group" aria-label="AI Engineering">${Object.entries(labViews).map(([key,label])=>`<a href="#ai/${key}" ${key===page?'class="active" aria-current="page"':''}>${label}</a>`).join('')}</div>
   <div id="lab-body"></div></div>`
  const el=view.querySelector('#lab-body')
@@ -47,12 +47,54 @@ const scenarios={
  success:'Successful refund',validation:'Failed validation',outage:'Provider outage',
  handoff:'Human escalation',duplicate:'Duplicate request',intermittent:'Intermittent faults'
 }
+// A walkthrough of the two fictional orders from refund-demo.js.
+// The Node workers and SQLite files run locally in the source repository.
+function refundReplay(el){
+ const runs=[
+  {order:483,label:'Worker crash',steps:[
+    ['The payment went through','The provider recorded a $39 refund. The worker stopped before it could save the receipt in the app.','Pending','Receipt #2',1,'Restart worker'],
+    ['A new worker picks it up','The app only knows the request is pending. The new worker sends the same order key and amount to the provider.','Retrying','Receipt #2',1,'Check receipt'],
+    ['One payment, one receipt','The provider returns receipt #2. The app saves it and can answer the next request without calling the provider.','Receipt #2','Receipt #2',1,'Replay crash']
+  ]},
+  {order:482,label:'Two workers',steps:[
+    ['Two workers see the same order','Both processes read the pending request before either can issue the $39 refund. I let them continue at the same time.','Pending','No receipt',0,'Release both'],
+    ['One write wins','The provider records the first refund. A unique key in SQLite stops the second worker from inserting another one.','Processing','Receipt #1',1,'Check receipts'],
+    ['Both get the same receipt','Each worker gets receipt #1. It doesn’t matter which process won the race. The order has one refund.','Receipt #1','Receipt #1',1,'Replay race']
+  ]}
+ ]
+ el.innerHTML=`<div class="lab-legend"><span>Agent Reliability Lab</span><a href="https://github.com/leonsh10/agent-reliability-lab#run-it-locally" target="_blank" rel="noopener">Run locally ↗</a></div>
+ <div class="refund-replay">
+   <div class="choice" role="group" aria-label="SQLite scenario">${runs.map(r=>'<button>'+r.label+'</button>').join('')}</div>
+   <div class="refund-screen" aria-live="polite" aria-atomic="true"></div>
+   <div class="runline"><button class="secondary" data-previous>← Back</button><button class="cta" data-advance></button></div>
+ </div>
+ <p class="bench-note">A walkthrough of my local Node.js and SQLite experiment with fictional orders. <a href="#works/agent-reliability-lab">Read the case study →</a></p>
+ <div class="path-links"><a href="#ai/playground/duplicate">Try the refund simulator →</a><a href="#ai/playground/outage">Simulate an outage →</a></div>`
+ const buttons=[...el.querySelectorAll('.choice button')]
+ const previous=el.querySelector('[data-previous]'),next=el.querySelector('[data-advance]')
+ let active=0,position=0
+ function paint(){
+   const {order,steps}=runs[active]
+   const [title,why,app,provider,count,action]=steps[position]
+   buttons.forEach((btn,i)=>btn.setAttribute('aria-pressed',active===i))
+   previous.disabled=position===0
+   next.textContent=action+(position===steps.length-1?' ↻':' →')
+   el.querySelector('.refund-screen').innerHTML=`<div class="refund-progress" aria-hidden="true">${steps.map((_,i)=>'<i class="'+(i<=position?'lit':'')+'"></i>').join('')}</div>
+   <small>Order #${order} · Step ${position+1} of ${steps.length}</small><h3>${title}</h3><p>${why}</p>
+   <dl><div><dt>App</dt><dd>${app}</dd></div><div><dt>Provider</dt><dd>${provider}</dd></div><div><dt>Refunds</dt><dd>${count}</dd></div></dl>`
+ }
+ buttons.forEach((btn,i)=>btn.onclick=()=>{active=i;position=0;paint()})
+ previous.onclick=()=>{position=Math.max(0,position-1);paint()}
+ next.onclick=()=>{position=(position+1)%runs[active].steps.length;paint()}
+ paint()
+}
 function playground(el,sub){
+ if(sub==='recovery')return refundReplay(el)
  const key=Object.hasOwn(scenarios,sub)?sub:'outage'
  const engine=ReliabilityLab
  const range=(title,name,min,max,step=1,unit='')=>`<label class="slider"><span>${title} <output data-for="${name}"></output></span><input type="range" aria-label="${title}" name="${name}" min="${min}" max="${max}" step="${step}" data-unit="${unit}"></label>`
  el.innerHTML=`<div class="lab-legend"><span>Reliability lab</span><a href="https://github.com/leonsh10/agent-reliability-lab" target="_blank" rel="noopener">Source & tests ↗</a></div>
- <p class="intro">An independent simulation of a $39 refund at a fictional store. Follow one request or compare 100 trials.</p>
+ <p class="intro">Simulate a $39 refund or <a class="recovery-link" href="#ai/playground/recovery">replay a worker crash →</a></p>
  <div class="lab-desk">
  <div class="controls">
  <label>Scenario<select id="scenario">${Object.entries(scenarios).map(([k,name])=>`<option value="${k}" ${k===key?'selected':''}>${name}</option>`).join('')}</select></label>
@@ -192,7 +234,7 @@ function evaluations(el){
  <div class="compare">${['Reference','Compare with'].map((name,i)=>`<label>${name}<select>${configs.map(([label],j)=>`<option value="${j}" ${i===j?'selected':''}>${label}</option>`).join('')}</select></label>`).join('')}</div>
  <div class="graphs"></div><p class="takeaway" aria-live="polite"></p></div>
  <p class="bench-note">These results are fictional. In my own evaluations, I repeat test cases to see whether an agent makes consistent choices. <a href="#blog/agent-evaluations">Which conversations would I read first? →</a></p>
- <p class="bench-note">For a closer look at individual tool calls, <a href="#works/tracebench">try Tracebench →</a></p>`
+ <p class="bench-note">What if the tool gets it right and the reply says something else? <a href="https://leonsh10.github.io/tracebench/?run=consistency" target="_blank" rel="noopener">Compare replies and calls ↗</a> · <a href="#works/tracebench">Read about Tracebench →</a></p>`
  const pair=[...el.querySelectorAll('select')]
  function display(){
   const [a,b]=pair.map(s=>configs[+s.value])

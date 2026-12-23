@@ -2,15 +2,17 @@
 
 [Visit the site](https://leonshala.dev/) · [Career timeline](https://leonshala.dev/#resume/4) · [Engineering decisions](https://leonshala.dev/#works/decisions) · [Interactive lab](https://leonshala.dev/#ai)
 
-This is my portfolio, with six project write-ups and ten essays about software engineering. I keep the site static and use a small amount of browser state for navigation, filters and reading position.
+This is my portfolio, with seven project write-ups and ten essays about software engineering. I keep the site static and use a small amount of browser state for navigation, filters and reading position.
 
 [![Desktop homepage showing the introduction, navigation and link to the reliability lab](./previews/portfolio-home.jpg)](https://leonshala.dev/)
 
 ## Tracebench
 
-I ran three support requests through Qwen3 with two different prompts. [Replay the benchmark](https://leonsh10.github.io/tracebench/?run=qwen3) or [read why the release was blocked](https://leonshala.dev/work/tracebench/). The [source and reproduction steps](https://github.com/leonsh10/tracebench/tree/main/docs/benchmarks/qwen3-1.7b) are on GitHub. The [workspace article](https://leonshala.dev/writing/wrong-workspace/) uses the separate 16-case demo.
+A mute call sent 14 minutes. I changed the reply to say 40 and my original checks still passed. [Try the new comparison](https://leonsh10.github.io/tracebench/?run=consistency), [replay the original Qwen3 run](https://leonsh10.github.io/tracebench/?run=qwen3) or [see how the same prompts handled eight new requests](https://leonsh10.github.io/tracebench/?run=holdout). The [case study](https://leonshala.dev/work/tracebench/) explains what the checks can miss.
 
-## Explore the lab
+## Agent Reliability Lab
+
+[Replay a crash](https://leonshala.dev/#ai/playground/recovery) or [read about the experiment](https://leonshala.dev/work/agent-reliability-lab/). The walkthrough illustrates two orders from the [Node.js and SQLite demo](https://github.com/leonsh10/agent-reliability-lab#run-it-locally). Run the standalone repository to start real worker processes. The browser version uses fictional data.
 
 [Send a duplicate request](https://leonshala.dev/#ai/playground/duplicate) to see what happens when two calls share the same refund key. The trace shows which policy the agent retrieved, which tool ran and how the final reply was checked.
 

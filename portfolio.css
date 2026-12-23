@@ -941,3 +941,43 @@ section{scroll-padding:12px}
 .reading .benchmark-cover{display:block;border-radius:16px;margin:16px 0 24px}
 .reading .benchmark-cover .cover{margin:0;max-height:none}
 .reading .benchmark-cover:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
+
+/* SQLite walkthrough */
+.lab .recovery-link{color:var(--pink);font-weight:600}
+.refund-replay{padding:clamp(14px,3.5cqi,24px);border:1px solid var(--rule);border-radius:18px;background:linear-gradient(135deg,#9969f512,var(--soft));margin-top:12px}
+.refund-replay .choice{display:flex;flex-wrap:wrap;margin:0}
+.lab:has(.refund-replay) .filters{margin-block:12px}
+.refund-replay .choice button{flex:1;padding:10px 6px;min-height:40px;font-weight:600}
+.refund-replay .choice button[aria-pressed=true]{background:#ff629f0f}
+.refund-progress{display:flex;gap:5px;margin:18px 0 14px}
+.refund-progress i{height:3px;flex:1;border-radius:6px;background:var(--rule)}
+.refund-progress .lit{background:var(--accent)}
+.refund-screen h3{margin:6px 0}
+.refund-screen p{margin:0;line-height:1.55;font-size:15px;min-height:3.1em}
+.refund-screen dl{display:grid;grid-template-columns:1.1fr 1.1fr .8fr;margin:16px 0;padding:13px 0;border-block:1px solid var(--rule)}
+.refund-screen dl div+div{border-left:1px solid var(--rule);padding-left:clamp(8px,3cqi,22px)}
+.refund-screen dt{font-size:13px;color:var(--muted)}
+.refund-screen dd{margin:5px 0 0;font:600 clamp(13px,3cqi,17px)/1.4 var(--mono);color:var(--ink)}
+.refund-screen dl div:last-child dd{color:var(--ok)}
+.refund-replay .runline{margin:0;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.refund-replay .runline button{min-height:42px;font-size:14px;padding:10px clamp(10px,2.8cqi,18px)}
+.refund-replay button:disabled{opacity:.45;cursor:default;transform:none}
+@container (max-width:420px){
+ .refund-screen dl{grid-template-columns:1fr;gap:8px}
+ .refund-screen dl div,.refund-screen dl div+div{display:flex;align-items:center;justify-content:space-between;border:0;padding:0}
+ .refund-screen dd{margin:0}
+ .refund-screen p{min-height:4.65em;font-size:14px}
+ .refund-screen dl{padding-block:9px;gap:4px;margin-block:12px}
+ .refund-progress{margin:13px 0 9px}
+ .refund-replay .runline button{font-size:13px}
+ .lab:has(.refund-replay) .lab-legend{flex-wrap:wrap}
+}
+@container (min-width:305px) and (max-width:420px){
+ .lab:has(.refund-replay) .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .lab:has(.refund-replay) .filters a{font-size:12px;padding-inline:1px}
+ .refund-screen dl{display:grid;grid-template-columns:1.2fr 1.2fr .75fr;gap:0}
+ .refund-screen dl div,.refund-screen dl div+div{display:block}
+ .refund-screen dl div+div{border-left:1px solid var(--rule);padding-left:8px}
+ .refund-screen dt{font-size:12px}
+ .refund-screen dd{margin-top:4px;font-size:12px}
+}

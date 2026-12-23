@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><base href="/"><meta name=viewport content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11121d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314151f'/%3E%3Cpath d='M18 14v34h28' stroke='%23ff69a8' stroke-width='8' fill='none'/%3E%3Ccircle cx='44' cy='20' r='6' fill='%23be9aff'/%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="portfolio.css">
+<title>Agent Reliability Lab | Leon Shala</title>
+<meta name="description" content="Two workers ask for the same refund. A third crashes before saving a receipt. Replay my SQLite experiment and see how the new worker recovers.">
+<link rel="canonical" href="https://leonshala.dev/work/agent-reliability-lab/">
+<meta property="og:url" content="https://leonshala.dev/work/agent-reliability-lab/">
+<meta property="og:site_name" content="Leon Shala">
+<meta property="og:title" content="Agent Reliability Lab | Leon Shala">
+<meta property="og:description" content="Two workers ask for the same refund. A third crashes before saving a receipt. Replay my SQLite experiment and see how the new worker recovers.">
+<meta property="og:image" content="https://leonshala.dev/previews/work-agent-reliability-lab.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Agent Reliability Lab | Leon Shala">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<div id="ambient" aria-hidden="true"><canvas id="waves"></canvas></div><main><div id="shell"><div class="rail"><nav aria-label="Portfolio"></nav><div class="switches"><button id="theme" aria-label="Switch theme"></button><button id="motion" aria-label="Pause background animation"></button></div></div><aside><div class="portrait"><img src="leon-shala.webp" alt="Leon Shala" fetchpriority="high"></div><div><h1>Leon Shala</h1><div id="role">Senior Software Engineer <span>Applied AI</span></div><div class="location"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0M14.4 10a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 1 1 4.8 0"/></svg>Pristina, Kosovo</div></div><div id=social><a href="https://www.linkedin.com/in/leonshala/" aria-label=LinkedIn>in</a><a href="https://github.com/leonsh10" aria-label=GitHub><svg viewBox="0 0 24 24"><path d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.4.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.8 1.4 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.7 8c-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.4 1.3a12 12 0 0 1 6.1 0c2.3-1.6 3.3-1.3 3.3-1.3.7 1.7.3 3 .2 3.3a4.7 4.7 0 0 1 1.2 3.3c0 4.7-2.8 5.7-5.5 6 .5.4.9 1.1.9 2.3v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 0"/></svg></a></div><footer><a download aria-label="Download CV" href="Leon_Shala_CV.pdf"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span><span class="long-label">Download </span>CV</span></a><a href="#contact">Contact me <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer></aside><div class="panel"><div id="progress" aria-hidden="true"></div><section tabindex="-1" aria-label="Portfolio content"><article class="reading"><small class="kicker">Applied AI · Backend</small><h2>Agent Reliability Lab</h2><p>A customer asks for a $39 refund. The payment goes through, then the worker crashes before it saves the receipt. When the request comes back, how do we avoid paying twice?</p><div class="path-links"><a href="/#ai/playground/recovery">Replay the crash →</a><a href="/#ai/playground/duplicate">Try a duplicate request →</a></div><a class="benchmark-cover" href="/#ai/playground/duplicate" aria-label="Try a duplicate refund in the browser"><img class="cover" src="previews/refund-trace.jpg" alt="Two requests for a $39 refund share one receipt in the browser simulator."></a><h3>Two workers, one refund</h3>
+<p>In the browser demo above, I can send the same request twice and watch the second call return the first receipt. I wanted to see what would happen if two workers both saw a pending refund before either had finished.</p>
+<p>I started two Node.js processes and made them wait until both had read the same pending request. Then I let them go at once. I used two SQLite files, one for the app and one for a simulated payment provider.</p>
+<div class="case-decision"><small>Engineering decision</small><h3>Who can prevent a second payment?</h3><p>The provider is the one place that knows whether money moved. I gave each refund a key that stays the same across retries. A unique constraint in the provider’s database lets one worker create the refund. The other gets the same receipt.</p></div>
+<h3>Stopping the worker at the worst moment</h3>
+<p>I stopped a worker just after the provider committed the refund. The app still showed it as pending. A fresh process retried with the same key, got the receipt back and saved it. The refund count stayed at one for that order.</p>
+<p>The tests also cover four workers racing, two crashes in a row and a different amount submitted under the same key. The last one gets rejected.</p>
+<p>This depends on the provider remembering the key. If the key expires and the result is still unknown, I’d check the payment record before trying again.</p>
+<h3>Run it locally</h3>
+<p>Clone the repository and run <code>node refund-demo.js</code> with Node.js 24. The processes and database writes are real. The orders and payments are fictional.</p>
+<div class="path-links"><a href="https://github.com/leonsh10/agent-reliability-lab#run-it-locally" target="_blank" rel="noopener">Get the code ↗</a><a href="https://github.com/leonsh10/agent-reliability-lab/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener">See the sequence diagram ↗</a><a href="/writing/retry-budget/">How I choose a retry limit →</a></div></article></section><button class="round" hidden id="up" aria-label="Back to top" title="Back to top"></button></div></div></main>
+<div class="legal">© 2026 Leon Shala. All rights reserved. <a href="#privacy">Privacy policy</a></div>
+<div id="paper"></div>
+<div id="park" hidden><form name="contact" method="POST" action="/" data-netlify="true" netlify-honeypot="website">
+<input type="hidden" name="form-name" value="contact"><label hidden>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<div class="split"><label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
+<label>Your email<input name="email" type="email" autocomplete="email" maxlength="254" required></label></div>
+<label>Subject<input name="topic" maxlength="160" required></label>
+<label>Message<textarea name="message" rows="4" maxlength="5000" required></textarea></label>
+<p class="note">Netlify checks for spam and sends your message to my inbox. <a href="#privacy">Privacy policy</a></p>
+<div class="actions"><button class="cta" type="submit">Send message ↗</button><span id="result" role="status"></span></div></form></div>
+<script src="reliability-lab/engine.js"></script>
+<script src="reliability-lab/experiments.js"></script>
+<script src="lab.js"></script>
+<script src="app.js"></script></html>
