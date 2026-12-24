@@ -2,7 +2,7 @@
 
 [Visit the site](https://leonshala.dev/) · [Career timeline](https://leonshala.dev/#resume/4) · [Engineering decisions](https://leonshala.dev/#works/decisions) · [Interactive lab](https://leonshala.dev/#ai)
 
-This is my portfolio, with seven project write-ups and ten essays about software engineering. I keep the site static and use a small amount of browser state for navigation, filters and reading position.
+This is my portfolio, with eight project write-ups and ten essays about software engineering. I keep the site static and use a small amount of browser state for navigation, filters and reading position.
 
 [![Desktop homepage showing the introduction, navigation and link to the reliability lab](./previews/portfolio-home.jpg)](https://leonshala.dev/)
 
@@ -17,6 +17,10 @@ A mute call sent 14 minutes. I changed the reply to say 40 and my original check
 [Send a duplicate request](https://leonshala.dev/#ai/playground/duplicate) to see what happens when two calls share the same refund key. The trace shows which policy the agent retrieved, which tool ran and how the final reply was checked.
 
 ![The simulated request completes with a single refund after a duplicate is blocked](./previews/refund-trace.jpg)
+
+## StillTrue
+
+[Fix three stale instructions in the demo](https://leonsh10.github.io/stilltrue/) or [read why some findings block a pull request and others need a second look](https://leonshala.dev/work/stilltrue/). The [CLI and GitHub Action](https://github.com/leonsh10/stilltrue) use the same checks as the playground.
 
 ## Local preview
 

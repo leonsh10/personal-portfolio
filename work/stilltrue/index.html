@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><base href="/"><meta name=viewport content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11121d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314151f'/%3E%3Cpath d='M18 14v34h28' stroke='%23ff69a8' stroke-width='8' fill='none'/%3E%3Ccircle cx='44' cy='20' r='6' fill='%23be9aff'/%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="portfolio.css">
+<title>StillTrue | Leon Shala</title>
+<meta name="description" content="I built StillTrue to flag missing paths, renamed scripts and outdated setup instructions before a coding agent follows them. Try it in your browser.">
+<link rel="canonical" href="https://leonshala.dev/work/stilltrue/">
+<meta property="og:url" content="https://leonshala.dev/work/stilltrue/">
+<meta property="og:site_name" content="Leon Shala">
+<meta property="og:title" content="StillTrue | Leon Shala">
+<meta property="og:description" content="I built StillTrue to flag missing paths, renamed scripts and outdated setup instructions before a coding agent follows them. Try it in your browser.">
+<meta property="og:image" content="https://leonshala.dev/previews/work-stilltrue.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="StillTrue | Leon Shala">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<div id="ambient" aria-hidden="true"><canvas id="waves"></canvas></div><main><div id="shell"><div class="rail"><nav aria-label="Portfolio"></nav><div class="switches"><button id="theme" aria-label="Switch theme"></button><button id="motion" aria-label="Pause background animation"></button></div></div><aside><div class="portrait"><img src="leon-shala.webp" alt="Leon Shala" fetchpriority="high"></div><div><h1>Leon Shala</h1><div id="role">Senior Software Engineer <span>Applied AI</span></div><div class="location"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0M14.4 10a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 1 1 4.8 0"/></svg>Pristina, Kosovo</div></div><div id=social><a href="https://www.linkedin.com/in/leonshala/" aria-label=LinkedIn>in</a><a href="https://github.com/leonsh10" aria-label=GitHub><svg viewBox="0 0 24 24"><path d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.4.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.8 1.4 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.7 8c-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.4 1.3a12 12 0 0 1 6.1 0c2.3-1.6 3.3-1.3 3.3-1.3.7 1.7.3 3 .2 3.3a4.7 4.7 0 0 1 1.2 3.3c0 4.7-2.8 5.7-5.5 6 .5.4.9 1.1.9 2.3v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 0"/></svg></a></div><footer><a download aria-label="Download CV" href="Leon_Shala_CV.pdf"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span><span class="long-label">Download </span>CV</span></a><a href="#contact">Contact me <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer></aside><div class="panel"><div id="progress" aria-hidden="true"></div><section tabindex="-1" aria-label="Portfolio content"><article class="reading"><small class="kicker">Applied AI · Developer tools</small><h2>StillTrue</h2><p>Move a file and your editor can update every import. The instructions you left for your coding agent still point to the old path. I built StillTrue to catch that while the change is in review.</p><div class="path-links"><a href="https://leonsh10.github.io/stilltrue/" target="_blank" rel="noopener">Try the live demo ↗</a><a href="https://github.com/leonsh10/stilltrue" target="_blank" rel="noopener">View on GitHub ↗</a></div><a class="benchmark-cover" href="https://leonsh10.github.io/stilltrue/" target="_blank" rel="noopener" aria-label="Try StillTrue in a new tab"><img class="cover" src="previews/work-stilltrue.jpg" alt="StillTrue flags a missing path in AGENTS.md and suggests the new location of auth.ts."></a><h3>One line I’d want to catch</h3>
+<p>In the demo, line 12 of <code>AGENTS.md</code> says the auth code lives in <code>src/auth.ts</code>. Open the Repository tab and you’ll find it under <code>src/auth/auth.ts</code>. Try the suggested edit and the error clears. The two warnings stay.</p>
+<div class="case-decision"><small>Engineering decision</small><h3>Which findings should block a pull request?</h3>
+<p>A missing file is easy to check. A different Node version is trickier. I might use Node 24 locally and still support Node 18. I’d want someone to look at that difference before changing the docs.</p>
+<p>By default, a missing path or script fails the check. A version or package manager mismatch gets flagged for review. There’s a strict mode for teams that want both to block a merge.</p></div>
+<h3>Why I kept it local</h3>
+<p>The file tree and package manifest already have the answers I need. The scanner reads them without running commands from the docs or sending the code to a model. The same checks run in the browser, on the command line and in GitHub Actions.</p>
+<p>There’s a limit to what that tells me. StillTrue can check that a test script exists. I still need to run it to know whether it works.</p>
+<div class="path-links"><a href="https://github.com/leonsh10/stilltrue#scan-a-real-project" target="_blank" rel="noopener">Check your own repo ↗</a><a href="https://github.com/leonsh10/stilltrue#use-it-in-a-pull-request" target="_blank" rel="noopener">Use the GitHub Action ↗</a></div></article></section><button class="round" hidden id="up" aria-label="Back to top" title="Back to top"></button></div></div></main>
+<div class="legal">© 2026 Leon Shala. All rights reserved. <a href="#privacy">Privacy policy</a></div>
+<div id="paper"></div>
+<div id="park" hidden><form name="contact" method="POST" action="/" data-netlify="true" netlify-honeypot="website">
+<input type="hidden" name="form-name" value="contact"><label hidden>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<div class="split"><label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
+<label>Your email<input name="email" type="email" autocomplete="email" maxlength="254" required></label></div>
+<label>Subject<input name="topic" maxlength="160" required></label>
+<label>Message<textarea name="message" rows="4" maxlength="5000" required></textarea></label>
+<p class="note">Netlify checks for spam and sends your message to my inbox. <a href="#privacy">Privacy policy</a></p>
+<div class="actions"><button class="cta" type="submit">Send message ↗</button><span id="result" role="status"></span></div></form></div>
+<script src="reliability-lab/engine.js"></script>
+<script src="reliability-lab/experiments.js"></script>
+<script src="lab.js"></script>
+<script src="app.js"></script></html>
