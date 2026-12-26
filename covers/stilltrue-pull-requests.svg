@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 900 600" role="img" aria-labelledby="title">
+<title id="title">A glowing switch sends one marble toward a raised barrier while two roll past</title>
+<defs>
+ <radialGradient id="sky" cx=".67" cy=".15" r=".9"><stop stop-color="#573898"/><stop offset=".6" stop-color="#231950"/><stop offset="1" stop-color="#0c0b26"/></radialGradient>
+ <linearGradient id="rail" x2=".1" y2="1"><stop stop-color="#fff3ef"/><stop offset=".26" stop-color="#d9bcff"/><stop offset="1" stop-color="#9073e3"/></linearGradient>
+ <linearGradient id="gate" x2="0" y2="1"><stop stop-color="#fff7cc"/><stop offset=".34" stop-color="#ff9a87"/><stop offset="1" stop-color="#fb3984"/></linearGradient>
+ <radialGradient id="ball" cx=".32" cy=".18" r=".79"><stop stop-color="#fffce8"/><stop offset=".18" stop-color="#ffb697"/><stop offset=".6" stop-color="#ff4886"/><stop offset=".93" stop-color="#ad1867"/><stop offset="1" stop-color="#f15690"/></radialGradient>
+ <radialGradient id="pearl" cx=".32" cy=".18" r=".79"><stop stop-color="white"/><stop offset=".52" stop-color="#a4dcff"/><stop offset=".9" stop-color="#5c66d6"/><stop offset="1" stop-color="#c1baff"/></radialGradient>
+ <filter id="blur" x="-80%" y="-100%" width="260%" height="300%"><feGaussianBlur stdDeviation="17"/></filter>
+ <path id="paths" d="M-80 582 990 47M317 384 C530 277 519 561 746 447L980 330" fill="none" stroke-linejoin="round"/>
+ <pattern id="dots" width="45" height="45" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#b4a3fb" opacity=".35"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0h900v600H0z"/>
+<path fill="url(#dots)" d="M0 0h900v600H0z"/>
+<use href="#paths" stroke="#09091e" stroke-width="117" y="55" filter="url(#blur)"/>
+<use href="#paths" stroke="#5642a7" stroke-width="112" y="27"/>
+<use href="#paths" stroke="url(#rail)" stroke-width="112"/>
+<use href="#paths" stroke="#60429a" stroke-width="91"/>
+<use href="#paths" stroke="#27184c" stroke-width="75" y="7"/>
+<use href="#paths" stroke="#9274ec" stroke-width="2" stroke-dasharray="10 16" y="9"/>
+<g transform="translate(503 273)"><ellipse rx="55" ry="21" fill="#12112e"/><circle cy="-38" r="47" fill="url(#pearl)"/></g>
+<g transform="translate(626 211)"><ellipse rx="55" ry="21" fill="#12112e"/><circle cy="-38" r="47" fill="url(#pearl)"/></g>
+<ellipse cx="585" cy="420" rx="113" ry="44" fill="#fb3984" filter="url(#blur)" opacity=".45"/>
+<circle cx="586" cy="394" r="53" fill="url(#ball)"/>
+<g transform="translate(649 343)"><path fill="#af186c" d="m0 0 20-10 113 57v120l-20 10z"/><path fill="#ffdcc4" d="m0 0 20-10 113 57-20 10z"/><path fill="url(#gate)" d="m0 0 113 57v120L0 120z"/><path d="m24 69 65 33" stroke="#fff6ec" stroke-width="13" stroke-linecap="round"/></g>
+</svg>

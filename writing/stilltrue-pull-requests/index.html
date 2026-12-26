@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><base href="/"><meta name=viewport content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11121d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314151f'/%3E%3Cpath d='M18 14v34h28' stroke='%23ff69a8' stroke-width='8' fill='none'/%3E%3Ccircle cx='44' cy='20' r='6' fill='%23be9aff'/%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="portfolio.css">
+<title>Would I let my own tool block a pull request? | Leon Shala</title>
+<meta name="description" content="I tried StillTrue on 80 open-source projects. A missing file in a tutorial made me rethink when a documentation check should stop a merge.">
+<link rel="canonical" href="https://leonshala.dev/writing/stilltrue-pull-requests/">
+<meta property="og:url" content="https://leonshala.dev/writing/stilltrue-pull-requests/">
+<meta property="og:site_name" content="Leon Shala">
+<meta property="og:title" content="Would I let my own tool block a pull request? | Leon Shala">
+<meta property="og:description" content="I tried StillTrue on 80 open-source projects. A missing file in a tutorial made me rethink when a documentation check should stop a merge.">
+<meta property="og:image" content="https://leonshala.dev/previews/writing-stilltrue-pull-requests.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Would I let my own tool block a pull request? | Leon Shala">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-27">
+<meta name="twitter:card" content="summary_large_image">
+<div id="ambient" aria-hidden="true"><canvas id="waves"></canvas></div><main><div id="shell"><div class="rail"><nav aria-label="Portfolio"></nav><div class="switches"><button id="theme" aria-label="Switch theme"></button><button id="motion" aria-label="Pause background animation"></button></div></div><aside><div class="portrait"><img src="leon-shala.webp" alt="Leon Shala" fetchpriority="high"></div><div><h1>Leon Shala</h1><div id="role">Senior Software Engineer <span>Applied AI</span></div><div class="location"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0M14.4 10a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 1 1 4.8 0"/></svg>Pristina, Kosovo</div></div><div id=social><a href="https://www.linkedin.com/in/leonshala/" aria-label=LinkedIn>in</a><a href="https://github.com/leonsh10" aria-label=GitHub><svg viewBox="0 0 24 24"><path d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.4.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.8 1.4 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.7 8c-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.4 1.3a12 12 0 0 1 6.1 0c2.3-1.6 3.3-1.3 3.3-1.3.7 1.7.3 3 .2 3.3a4.7 4.7 0 0 1 1.2 3.3c0 4.7-2.8 5.7-5.5 6 .5.4.9 1.1.9 2.3v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 0"/></svg></a></div><footer><a download aria-label="Download CV" href="Leon_Shala_CV.pdf"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span><span class="long-label">Download </span>CV</span></a><a href="#contact">Contact me <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></footer></aside><div class="panel"><div id="progress" aria-hidden="true"></div><section tabindex="-1" aria-label="Portfolio content"><article class="reading"><small class="kicker">2026 · Applied AI</small><h2>Would I let my own tool block a pull request?</h2><img class="cover post-cover" src="covers/stilltrue-pull-requests.svg" alt="Two blue marbles roll past a fork in the track. A red one meets a barrier."><p>I built StillTrue to check the instructions people leave for coding agents. I expected to find a few broken links. What I didn't expect was how often I'd open a file that StillTrue said was wrong and agree with the person who wrote it.</p>
+<p>In a tutorial, a missing file might be the one you're about to create. A link that goes nowhere in a Git checkout might work perfectly on the documentation site. A command might belong to the app you're building with a library.</p>
+<p>It took me a while to appreciate how annoying my tool could be. Imagine fixing a typo and getting a failing check because somebody moved a file two years ago. I'd probably turn that check off.</p>
+<h3>What changed in this branch?</h3>
+<p>I started comparing the instructions on both sides of a change. The obvious approach was to read the lines added to the pull request. That would have missed the case that made me build StillTrue in the first place.</p>
+<p>Say I move the auth code into its own directory. My editor takes care of the imports. The tests pass. The guide still tells a coding agent to open the old file. Nobody touched the guide, so there's nothing interesting in its diff.</p>
+<p>Now I check the guide twice, once against the old tree and once against the new one. The path worked yesterday. It doesn't work on this branch. That's a useful comment to leave on a review.</p>
+<h3>The one test that didn't pass</h3>
+<p>I tried eight changes in each of 30 projects. I used a temporary package in memory so I could break things without modifying anyone's repository.</p>
+<p>One test removed a script called <code>check</code>. It worked as expected in 29 projects. In the remaining one, the workspace root also had a script called <code>check</code>.</p>
+<p>On a fresh checkout, I'd want to ask which directory the writer meant. With the previous commit available, I could see the exact package where the script used to live. That was enough to flag the deletion. After the fix, all 240 scripted checks passed.</p>
+<h3>Would I turn it on?</h3>
+<p>I'd leave it in advisory mode for the first few pull requests.</p>
+<p>Across 8,760 documents in 80 open-source projects, the number of blocking findings dropped from 759 to 569. The total number of alerts actually went up by seven. Mostly I'd changed which ones deserved to interrupt somebody.</p>
+<p>The result I care about more is what happened to the cases I read myself. StillTrue continued to flag all 49 missing references I'd verified. Five of the 48 examples and context-dependent cases that used to block a change still do.</p>
+<p>Only four of the 30 real changes I compared touched the docs. That’s a small sample, and those 240 scripted checks came from just eight scenarios.</p>
+<p>I also used the examples I reviewed to improve the rules. I'll learn more from the first few people who try it on their own projects. In particular, I want to see the first warning they disagree with.</p>
+<div class="path-links"><a href="https://leonsh10.github.io/stilltrue/#pull-request" target="_blank" rel="noopener">Try the pull request ↗</a><a href="https://github.com/leonsh10/stilltrue/tree/v1.1.0-rc.1/benchmark" target="_blank" rel="noopener">Read the benchmark notes ↗</a></div>
+<p><a href="/work/stilltrue/">How StillTrue works →</a></p></article></section><button class="round" hidden id="up" aria-label="Back to top" title="Back to top"></button></div></div></main>
+<div class="legal">© 2026 Leon Shala. All rights reserved. <a href="#privacy">Privacy policy</a></div>
+<div id="paper"></div>
+<div id="park" hidden><form name="contact" method="POST" action="/" data-netlify="true" netlify-honeypot="website">
+<input type="hidden" name="form-name" value="contact"><label hidden>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<div class="split"><label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
+<label>Your email<input name="email" type="email" autocomplete="email" maxlength="254" required></label></div>
+<label>Subject<input name="topic" maxlength="160" required></label>
+<label>Message<textarea name="message" rows="4" maxlength="5000" required></textarea></label>
+<p class="note">Netlify checks for spam and sends your message to my inbox. <a href="#privacy">Privacy policy</a></p>
+<div class="actions"><button class="cta" type="submit">Send message ↗</button><span id="result" role="status"></span></div></form></div>
+<script src="reliability-lab/engine.js"></script>
+<script src="reliability-lab/experiments.js"></script>
+<script src="lab.js"></script>
+<script src="app.js"></script></html>
