@@ -20,7 +20,7 @@ A mute call sent 14 minutes. I changed the reply to say 40 and my original check
 
 ## StillTrue
 
-[Fix three stale instructions in the demo](https://leonsh10.github.io/stilltrue/) or [read why some findings block a pull request and others need a second look](https://leonshala.dev/work/stilltrue/). The [CLI and GitHub Action](https://github.com/leonsh10/stilltrue) use the same checks as the playground.
+[Fix three stale instructions in the demo](https://leonsh10.github.io/stilltrue/) or [read why some findings block a pull request and others need a second look](https://leonshala.dev/work/stilltrue/). The [CLI and GitHub Action](https://github.com/leonsh10/stilltrue) use the same checks as the playground. I run StillTrue on every push and pull request in [Tracebench](https://github.com/leonsh10/tracebench/blob/main/.github/workflows/test.yml#L6-L13) and [Agent Reliability Lab](https://github.com/leonsh10/agent-reliability-lab/blob/main/.github/workflows/test.yml#L6-L13).
 
 ## Local preview
 
