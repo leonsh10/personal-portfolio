@@ -411,8 +411,9 @@ function restorePlace(tab,slug,hash){
  const dest=fromDetail&&(!slug||/^\d+$/.test(slug))?scrollMemory.get(route)||0:0
  scroller().scrollTop=dest
  lastRoute=route
- const title=view.querySelector('.reading h2,.services h2,.lab h2')
- document.title=(title?.textContent||menu[tab]||'Privacy')+' · Leon Shala — Senior Software Engineer · Applied AI'
+ const path=cleanPath(route)
+ const section=path||route==='#home'?'':view.querySelector('.services h2,.lab h2')?.textContent||menu[tab]||'Privacy'
+ updatePageMetadata(path||'/',section)
  const first=view.firstElementChild
  if(first)first.classList.add('arrive')
  requestAnimationFrame(track)
