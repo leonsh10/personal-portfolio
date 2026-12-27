@@ -2,7 +2,7 @@
 
 [Visit the site](https://leonshala.dev/) · [Career timeline](https://leonshala.dev/#resume/4) · [Engineering decisions](https://leonshala.dev/#works/decisions) · [Interactive lab](https://leonshala.dev/#ai)
 
-This is my portfolio, with eight project write-ups and ten essays about software engineering. I keep the site static and use a small amount of browser state for navigation, filters and reading position.
+This is my portfolio, with eight project write-ups and eleven essays about software engineering. I keep the site static and use a small amount of browser state for navigation, filters and reading position.
 
 [![Desktop homepage showing the introduction, navigation and link to the reliability lab](./previews/portfolio-home.jpg)](https://leonshala.dev/)
 
@@ -16,13 +16,13 @@ A mute call sent 14 minutes. I changed the reply to say 40 and my original check
 
 [Send a duplicate request](https://leonshala.dev/#ai/playground/duplicate) to see what happens when two calls share the same refund key. The trace shows which policy the agent retrieved, which tool ran and how the final reply was checked.
 
-![The simulated request completes with a single refund after a duplicate is blocked](./previews/refund-trace.jpg)
+[![The app shows a pending order while the simulated provider has receipt #2 for one $39 refund.](./previews/sqlite-recovery.jpg)](https://leonshala.dev/#ai/playground/recovery)
 
 ## StillTrue
 
-[Would I let my own tool block a pull request?](https://leonshala.dev/writing/stilltrue-pull-requests/) covers the [80-project review](https://github.com/leonsh10/stilltrue/tree/v1.1.0-rc.1/benchmark) and the [interactive pull request example](https://leonsh10.github.io/stilltrue/#pull-request).
+[Would I let my own tool block a pull request?](https://leonshala.dev/writing/stilltrue-pull-requests/) covers the [80-project review](https://github.com/leonsh10/stilltrue/tree/main/benchmark#reproduce-the-comparison) and the [interactive pull request example](https://leonsh10.github.io/stilltrue/#pull-request).
 
-[Fix three stale instructions in the demo](https://leonsh10.github.io/stilltrue/) or [read why some findings block a pull request and others need a second look](https://leonshala.dev/work/stilltrue/). The [CLI and GitHub Action](https://github.com/leonsh10/stilltrue) use the same checks as the playground. I run StillTrue on every push and pull request in [Tracebench](https://github.com/leonsh10/tracebench/blob/main/.github/workflows/test.yml#L6-L13) and [Agent Reliability Lab](https://github.com/leonsh10/agent-reliability-lab/blob/main/.github/workflows/test.yml#L6-L13).
+[Fix three stale instructions in the demo](https://leonsh10.github.io/stilltrue/) or [read why some findings block a pull request and others need a second look](https://leonshala.dev/work/stilltrue/). The [CLI and GitHub Action](https://github.com/leonsh10/stilltrue) use the same checks as the playground. I run StillTrue on every push and pull request in [Tracebench](https://github.com/leonsh10/tracebench/blob/main/.github/workflows/test.yml#L6-L16) and [Agent Reliability Lab](https://github.com/leonsh10/agent-reliability-lab/blob/main/.github/workflows/test.yml#L6-L16).
 
 ## Local preview
 
